@@ -20,6 +20,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
+# If a product has both mainland and international editions, keep only the mainland one.
+DROP_PROVIDERS = {
+    "Alibaba Cloud Token Plan",
+    "Alibaba Cloud Coding Plan",
+    "MiniMax M Plan（国际）",
+    "TRAE 国际版",
+    "WorkBuddy 国际版",
+}
+
 def load_plans() -> dict:
     """Read all plan rows from the weekly-synced coding-plans.md."""
     md = fetch("https://raw.githubusercontent.com/mozhenzhen/ai-pricing-and-free-quota/main/data/coding-plans.md")
@@ -132,6 +141,8 @@ def main() -> int:
     plans = load_plans()
     snap_promo = snapshot_promos()
     for slug, (provider, label) in plans.items():
+        if provider in DROP_PROVIDERS:
+            continue
         try:
             p = parse_plan(slug)
         except Exception as e:  # noqa: BLE001
