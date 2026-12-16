@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "metric": "Artificial Analysis Intelligence Index",
-  "captured_at": "2026-12-17",
+  "captured_at": "2026-12-16",
   "rule": "国内厂商中 AA 分高于最高分 DeepSeek 模型的模型，加最高分 DeepSeek 模型",
   "deepseek_top_score": 41,
   "models": [
