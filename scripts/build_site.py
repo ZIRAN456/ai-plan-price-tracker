@@ -76,14 +76,14 @@ def official_table(snap: dict) -> str:
         return '<table><tbody><tr><td class="muted">暂无快照</td></tr></tbody></table>'
     trs = []
     for p, plan, regular, promo, quota, note, url in rows:
-        promo_cls = ' class="promo"' if promo not in ("—", "") else ' class="muted"'
+        promo_html = f'<span class="promo-pill">{_e(promo)}</span>' if promo not in ("—", "") else '<span class="muted">—</span>'
         trs.append(
             f"<tr><td>{_e(p)}</td><td>{_e(plan)}</td><td class='num'>{_e(regular)}</td>"
-            f"<td{promo_cls}>{_e(promo)}</td><td>{_e(quota)}</td><td>{_e(note)}</td>"
+            f"<td>{promo_html}</td><td>{_e(quota)}</td><td>{_e(note)}</td>"
             f"<td><a href=\"{_e(url)}\">来源</a></td></tr>"
         )
     return (
-        "<table><thead><tr><th>供应商</th><th>套餐</th><th>常规价</th><th>活动/折扣价</th>"
+        "<table class=\"official-table\"><thead><tr><th>供应商</th><th>套餐</th><th>常规价</th><th>活动/折扣价</th>"
         "<th>额度</th><th>关键规则</th><th>来源</th></tr></thead>"
         f"<tbody>{''.join(trs)}</tbody></table>"
     )

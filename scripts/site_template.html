@@ -5,87 +5,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 套餐价格追踪</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb}
+:root{
+  --paper:#f6f3ec;
+  --card:#fffdf8;
+  --ink:#1c1917;
+  --muted:#78716c;
+  --line:#e6e0d4;
+  --line-strong:#d3cbbb;
+  --green:#14532d;
+  --green-soft:#edf7f0;
+  --green-line:#c9e5d4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif SC",serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.hero{background:radial-gradient(1100px 320px at 15% 0%,#1e3a8a 0%,#0f172a 55%,#0b1220 100%);color:#fff;padding:42px 20px 30px}
-.hero .wrap{max-width:1200px;margin:0 auto}
-.hero h1{margin:0 0 8px;font-size:30px;letter-spacing:-.02em}
-.hero p{margin:0;color:#cbd5e1;max-width:860px;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:12px;color:#e2e8f0;background:rgba(255,255,255,.06)}
-main{max-width:1200px;margin:-16px auto 0;padding:0 20px 36px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(15,23,42,.045);padding:18px 18px 12px;margin-top:18px;overflow-x:auto}
-.card h2{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px}
-.card h2::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px;display:inline-block}
-.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line-strong)}
+a:hover{border-bottom-color:var(--ink)}
+.topline{border-bottom:1px solid var(--line);background:rgba(246,243,236,.9);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.topline .inner{max-width:1260px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.01em}
+.mark{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;font-family:var(--serif);font-size:13px}
+.topline .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+header.hero{max-width:1260px;margin:0 auto;padding:66px 32px 0}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:500;font-size:56px;line-height:1.04;letter-spacing:-.025em;margin:0 0 18px}
+.hero .lede{max-width:720px;margin:0;color:#57534e;font-size:15px}
+.rule{height:1px;background:var(--line-strong);margin:36px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-top:0;background:var(--card)}
+.stat{padding:16px 20px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.stat .v{font-family:var(--serif);font-size:21px;line-height:1.2;white-space:nowrap}
+main{max-width:1260px;margin:0 auto;padding:42px 32px 10px}
+section.block{margin-bottom:38px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.block-head h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0}
+.block-head .hint{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-top:0;padding:0 22px 14px;overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
-thead th{background:#f8fafc;color:#475569;font-weight:600;font-size:12px;text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+thead th{background:var(--card);color:var(--muted);font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:13px 10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 10px;border-bottom:1px solid #efeae0;vertical-align:top}
+tbody tr:hover{background:#fbf8f0}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 td:last-child,th:last-child{white-space:nowrap}
-tbody tr:hover{background:#f8fbff}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.promo{color:#047857;font-weight:600;white-space:nowrap}
+.promo{color:var(--green);font-weight:600;white-space:nowrap}
+.promo-pill{display:inline-block;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green);border-radius:999px;padding:1px 8px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;line-height:1.6;white-space:nowrap}
+.official-table td:nth-child(2),.official-table td:nth-child(3),.official-table td:nth-child(4),.official-table td:nth-child(5){white-space:nowrap}
+.official-table td:nth-child(6){min-width:260px}
+.official-table td:first-child,.official-table th:first-child{white-space:nowrap;min-width:92px}
+.official-table th:nth-child(3),.official-table th:nth-child(4),.official-table td:nth-child(3),.official-table td:nth-child(4){text-align:right}
 .muted{color:var(--muted)}
-.note{color:var(--muted);font-size:12px;margin:10px 0 2px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
-.tabs button{padding:8px 13px;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;font-size:13px;color:#334155}
-.tabs button:hover{border-color:#94a3b8}
-.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.model{display:none}
+.note{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.7}
+.tabs{display:flex;flex-wrap:wrap;gap:24px;padding:2px 2px 0;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;border:0;background:none;padding:10px 0 9px;margin-bottom:-1px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.active{color:var(--ink);border-bottom-color:var(--green);font-weight:600}
+.model{display:none;padding-top:4px}
 .model.active{display:block}
-.model-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.model-head h2{margin:0}
-.badge{font-size:11px;color:#1d4ed8;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;padding:2px 8px}
-footer{color:var(--muted);font-size:12px;margin-top:24px;line-height:1.75}
-@media (max-width:680px){.hero{padding:28px 16px 26px}.hero h1{font-size:24px}main{padding:0 12px 28px}.card{padding:14px 12px 10px}}
+.model-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 2px 6px}
+.model-head h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0}
+.badge{font-family:var(--mono);font-size:10px;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:3px;padding:3px 7px;letter-spacing:.02em}
+footer{max-width:1260px;margin:0 auto;padding:22px 32px 46px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8}
+@media (max-width:760px){
+  .topline .inner{padding:11px 18px}.topline .meta{display:none}
+  header.hero{padding:42px 18px 0}h1{font-size:39px}
+  main{padding:30px 18px 6px}footer{padding:20px 18px 36px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .block-head{display:block}.block-head .hint{display:block;margin-top:6px;white-space:normal}
+  .panel{padding:0 12px 12px}
+  .tabs{gap:16px;overflow-x:auto}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <h1>AI 套餐价格追踪</h1>
-  <p>只看官方价格、额度与规则变动：每日抓取 6 家官方页面，按模型列出含该模型的套餐折算单价，并把每次价格变动记入历史。不做推荐，不挂推广链接。</p>
-  <div class="chips">
-    <span class="chip">最新快照 {{SNAP_TIME}}</span>
-    <span class="chip">6 家官方源</span>
-    <span class="chip">5 个展示模型</span>
-    <span class="chip">变动记录 {{CHANGE_COUNT}} 条</span>
+<div class="topline">
+  <div class="inner">
+    <div class="brand"><span class="mark">A</span><span>AI 套餐价格追踪</span></div>
+    <div class="meta">官方源 · 每日快照 · 不构成购买建议</div>
   </div>
-</div></header>
+</div>
+
+<header class="hero">
+  <div class="kicker">Subscription Price Monitor</div>
+  <h1>AI 套餐<br>价格追踪</h1>
+  <p class="lede">追踪 6 家 AI 订阅套餐的官方价、活动价与额度规则；按模型折算单价，逐日记录价格变动。只看数字，不做评测排名，不挂推广链接。</p>
+  <div class="rule"></div>
+  <div class="stats">
+    <div class="stat"><div class="k">最新快照</div><div class="v">{{SNAP_TIME}}</div></div>
+    <div class="stat"><div class="k">官方源</div><div class="v">6 家</div></div>
+    <div class="stat"><div class="k">展示模型</div><div class="v">5 个</div></div>
+    <div class="stat"><div class="k">价格变动</div><div class="v">{{CHANGE_COUNT}} 条</div></div>
+  </div>
+</header>
 
 <main>
-<section class="card">
-  <h2>官方套餐价格</h2>
-  <p class="sub">常规价 = 目录/续费价；活动/折扣价 = 首购、新客或限时价（未列为 —）。夜间减免等按量折扣写在“关键规则”。</p>
-  {{OFFICIAL_TABLE}}
-  <p class="note">原始数据：<a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/snapshots/{{SNAP_FILE}}">data/snapshots/{{SNAP_FILE}}</a></p>
+<section class="block">
+  <div class="block-head">
+    <h2>官方套餐价格</h2>
+    <span class="hint">常规价 / 活动价分列 · 来源可核</span>
+  </div>
+  <div class="panel">
+    {{OFFICIAL_TABLE}}
+    <p class="note">常规价 = 目录/续费价；活动/折扣价 = 首购、新客或限时价（未列为 —）。夜间减免等按量折扣写在“关键规则”。原始数据：<a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/snapshots/{{SNAP_FILE}}">data/snapshots/{{SNAP_FILE}}</a></p>
+  </div>
 </section>
 
-<section class="card">
-  <h2>价格变动记录</h2>
-  <p class="sub">每日快照逐字段对比后自动写入；未捕获到旧值时不会补造历史。</p>
-  {{CHANGE_TABLE}}
+<section class="block">
+  <div class="block-head">
+    <h2>价格变动记录</h2>
+    <span class="hint">每日逐字段对比</span>
+  </div>
+  <div class="panel">
+    {{CHANGE_TABLE}}
+    <p class="note">每日快照逐字段对比后自动写入；未捕获到旧值时不会补造历史。</p>
+  </div>
 </section>
 
-<section class="card">
-  <h2>按模型折算</h2>
-  <p class="sub">口径：{{ASSUMPTION}}。折算元/亿 = 月费 ÷ 该模型月可用量。模型清单来自 Artificial Analysis 榜单（{{AA_DATE}}），仅作筛选范围，不是本站评测。</p>
-  <div class="tabs">{{TABS}}</div>
-  {{SECTIONS}}
+<section class="block">
+  <div class="block-head">
+    <h2>按模型折算</h2>
+    <span class="hint">口径：{{ASSUMPTION}}</span>
+  </div>
+  <div class="panel">
+    <p class="note" style="margin-top:12px">折算元/亿 = 月费 ÷ 该模型月可用量。模型清单取 Artificial Analysis 榜单（{{AA_DATE}}），仅作筛选范围，不是本站评测。</p>
+    <div class="tabs">{{TABS}}</div>
+    {{SECTIONS}}
+  </div>
 </section>
+</main>
 
 <footer>
   数据来源：<a href="https://mozhenzhen.com/plans">模真真公开套餐页</a>（CC-BY-4.0） · <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> · 官方页面见各表来源链接。<br>
   本页由 scripts/build_site.py 生成；不构成购买建议。
 </footer>
-</main>
+
 <script>
 const buttons=[...document.querySelectorAll('.tabs button')];
 const sections=[...document.querySelectorAll('.model')];
 buttons.forEach(b=>b.addEventListener('click',()=>{
-  buttons.forEach(x=>x.classList.remove('active')); sections.forEach(x=>x.classList.remove('active'));
-  b.classList.add('active'); document.getElementById(b.dataset.target).classList.add('active');
+  buttons.forEach(x=>x.classList.remove('active'));
+  sections.forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.target).classList.add('active');
 }));
 </script>
 </body>
