@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Refresh model list (Artificial Analysis)
+        run: python scripts/update_models.py
       - name: Rebuild per-model value view (MoZhenZhen CC-BY-4.0)
         run: python scripts/model_value.py
       - name: Rebuild site

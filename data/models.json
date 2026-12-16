@@ -1,14 +1,44 @@
 {
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "metric": "Artificial Analysis Intelligence Index",
-  "captured_at": "2026-12-16",
-  "rule": "国内厂商中 AA 分高于最高分 DeepSeek 模型的模型，加 DeepSeek 自家模型",
+  "captured_at": "2026-12-17",
+  "rule": "国内厂商中 AA 分高于最高分 DeepSeek 模型的模型，加最高分 DeepSeek 模型",
   "deepseek_top_score": 41,
   "models": [
-    {"id": "minimax-m4", "name": "MiniMax-M4 Max", "score": 47, "vendor": "MiniMax", "domestic": true},
-    {"id": "kimi-k3-1-pro", "name": "Kimi K3.1 Pro", "score": 47, "vendor": "月之暗面", "domestic": true},
-    {"id": "qwen4-max", "name": "Qwen4 Max", "score": 43, "vendor": "阿里", "domestic": true},
-    {"id": "glm-5-4", "name": "GLM-5.4 Max", "score": 42, "vendor": "智谱", "domestic": true},
-    {"id": "deepseek-v4-1-flash-1214", "name": "DeepSeek V4.1 Flash 1214 Max", "score": 41, "vendor": "DeepSeek", "domestic": true}
+    {
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "score": 47,
+      "vendor": "月之暗面",
+      "domestic": true
+    },
+    {
+      "id": "minimax-m4-max",
+      "name": "MiniMax-M4 Max",
+      "score": 47,
+      "vendor": "MiniMax",
+      "domestic": true
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4 Max",
+      "score": 43,
+      "vendor": "阿里",
+      "domestic": true
+    },
+    {
+      "id": "glm-5-4-max",
+      "name": "GLM-5.4 Max",
+      "score": 42,
+      "vendor": "智谱",
+      "domestic": true
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-max",
+      "name": "DeepSeek V4.1 Flash 1214 Max",
+      "score": 41,
+      "vendor": "DeepSeek",
+      "domestic": true
+    }
   ]
 }
