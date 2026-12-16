@@ -1,0 +1,2147 @@
+{
+  "captured_at": "2026-12-16",
+  "assumption": "95% 缓存参考（模真真口径）",
+  "attribution": "数据来源：模真真 https://mozhenzhen.com/plans/*.md（CC-BY-4.0）",
+  "models": {
+    "MiniMax-M4": [
+      {
+        "provider": "Command Code",
+        "plan": "Go",
+        "monthly_fee_cny": 7.0,
+        "fee_text": "¥7/月（$1）",
+        "monthly_tokens_yi": 0.66,
+        "effective_cny_per_yi": 10.6061,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-go"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 6.061,
+        "effective_cny_per_yi": 11.0543,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/go-usd-10"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 10.101,
+        "effective_cny_per_yi": 13.266,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-plus"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Pro",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 28.283,
+        "effective_cny_per_yi": 23.7245,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-pro"
+      },
+      {
+        "provider": "MiniMax M Plan（中国）",
+        "plan": "Build",
+        "monthly_fee_cny": 469.0,
+        "fee_text": "¥469/月",
+        "monthly_tokens_yi": 17.941,
+        "effective_cny_per_yi": 26.1412,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/minimax-token-plan-cn-build"
+      },
+      {
+        "provider": "MiniMax M Plan（中国）",
+        "plan": "Scale",
+        "monthly_fee_cny": 1299.0,
+        "fee_text": "¥1299/月",
+        "monthly_tokens_yi": 49.338,
+        "effective_cny_per_yi": 26.3286,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/minimax-token-plan-cn-scale"
+      },
+      {
+        "provider": "MiniMax M Plan（中国）",
+        "plan": "Explore",
+        "monthly_fee_cny": 119.0,
+        "fee_text": "¥119/月",
+        "monthly_tokens_yi": 4.485,
+        "effective_cny_per_yi": 26.5329,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/minimax-token-plan-cn-explore"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Max",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 50.505,
+        "effective_cny_per_yi": 26.5518,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-max"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "旗舰版",
+        "monthly_fee_cny": 700.0,
+        "fee_text": "¥700/月",
+        "monthly_tokens_yi": 23.711,
+        "effective_cny_per_yi": 29.5222,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-flagship"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "GOAT",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 2.199,
+        "effective_cny_per_yi": 30.4684,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-goat"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Small",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 1.25,
+        "effective_cny_per_yi": 32.0,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-small"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Medium",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 6.25,
+        "effective_cny_per_yi": 32.0,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-medium"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Large",
+        "monthly_fee_cny": 500.0,
+        "fee_text": "¥500/月",
+        "monthly_tokens_yi": 15.625,
+        "effective_cny_per_yi": 32.0,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-large"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 1000.0,
+        "fee_text": "¥1000/月",
+        "monthly_tokens_yi": 31.25,
+        "effective_cny_per_yi": 32.0,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-max"
+      },
+      {
+        "provider": "MiniMax M Plan（中国）",
+        "plan": "Go",
+        "monthly_fee_cny": 49.0,
+        "fee_text": "¥49/月",
+        "monthly_tokens_yi": 1.495,
+        "effective_cny_per_yi": 32.7759,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/minimax-token-plan-cn-go"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "高级版",
+        "monthly_fee_cny": 140.0,
+        "fee_text": "¥140/月",
+        "monthly_tokens_yi": 4.268,
+        "effective_cny_per_yi": 32.8022,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-advanced"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "标准版",
+        "monthly_fee_cny": 70.0,
+        "fee_text": "¥70/月",
+        "monthly_tokens_yi": 1.897,
+        "effective_cny_per_yi": 36.9004,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-standard"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Pro",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 3.299,
+        "effective_cny_per_yi": 40.6184,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-pro"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 20×",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 32.987,
+        "effective_cny_per_yi": 40.6524,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-20"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 10×",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 16.493,
+        "effective_cny_per_yi": 40.6839,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-10"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Ultra",
+        "monthly_fee_cny": 699.0,
+        "fee_text": "¥699/月",
+        "monthly_tokens_yi": 16.393,
+        "effective_cny_per_yi": 42.6402,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-ultra"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 268.0,
+        "fee_text": "¥268/月（$40）",
+        "monthly_tokens_yi": 6.061,
+        "effective_cny_per_yi": 44.2171,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opencode-go-go-plus"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 1.515,
+        "effective_cny_per_yi": 44.2244,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/go"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Pro+",
+        "monthly_fee_cny": 239.0,
+        "fee_text": "¥239/月",
+        "monthly_tokens_yi": 4.918,
+        "effective_cny_per_yi": 48.597,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-pro-plus"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "旗舰版 Ultra",
+        "monthly_fee_cny": 559.0,
+        "fee_text": "¥559/月",
+        "monthly_tokens_yi": 10.33,
+        "effective_cny_per_yi": 54.1142,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-flagship-ultra"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "高级版 Pro+",
+        "monthly_fee_cny": 169.0,
+        "fee_text": "¥169/月",
+        "monthly_tokens_yi": 3.099,
+        "effective_cny_per_yi": 54.5337,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-advanced-pro-plus"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "专业版 Pro",
+        "monthly_fee_cny": 59.0,
+        "fee_text": "¥59/月",
+        "monthly_tokens_yi": 1.033,
+        "effective_cny_per_yi": 57.1152,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-pro-pro"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Lite",
+        "monthly_fee_cny": 49.0,
+        "fee_text": "¥49/月",
+        "monthly_tokens_yi": 0.82,
+        "effective_cny_per_yi": 59.7561,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-lite"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Pro",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 1.639,
+        "effective_cny_per_yi": 60.4027,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-pro"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 299.0,
+        "fee_text": "¥299/月",
+        "monthly_tokens_yi": 4.902,
+        "effective_cny_per_yi": 60.9955,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-pro"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 599.0,
+        "fee_text": "¥599/月",
+        "monthly_tokens_yi": 9.82,
+        "effective_cny_per_yi": 60.998,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-max"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 1.623,
+        "effective_cny_per_yi": 60.9982,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-standard"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 0.639,
+        "effective_cny_per_yi": 61.0329,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-lite"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Expert",
+        "monthly_fee_cny": 1401.0,
+        "fee_text": "¥1401/月（$208.95）",
+        "monthly_tokens_yi": 20.101,
+        "effective_cny_per_yi": 69.698,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-expert"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Pro",
+        "monthly_fee_cny": 345.0,
+        "fee_text": "¥345/月（$51.45）",
+        "monthly_tokens_yi": 4.949,
+        "effective_cny_per_yi": 69.7111,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-pro"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Starter",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$19.95）",
+        "monthly_tokens_yi": 1.919,
+        "effective_cny_per_yi": 69.828,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-starter"
+      }
+    ],
+    "Kimi K3.1 Pro": [
+      {
+        "provider": "火山方舟 Coding Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 6.002,
+        "effective_cny_per_yi": 33.3222,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/volcengine-coding-plan-pro"
+      },
+      {
+        "provider": "火山方舟 Coding Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 1.2,
+        "effective_cny_per_yi": 33.3333,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/volcengine-coding-plan-lite"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 1.818,
+        "effective_cny_per_yi": 36.8537,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/go"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Go",
+        "monthly_fee_cny": 7.0,
+        "fee_text": "¥7/月（$1）",
+        "monthly_tokens_yi": 0.186,
+        "effective_cny_per_yi": 37.6344,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-go"
+      },
+      {
+        "provider": "Kimi Code",
+        "plan": "Pro",
+        "monthly_fee_cny": 199.0,
+        "fee_text": "¥199/月",
+        "monthly_tokens_yi": 4.685,
+        "effective_cny_per_yi": 42.476,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/kimi-code-pro"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "GOAT",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 1.553,
+        "effective_cny_per_yi": 43.1423,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-goat"
+      },
+      {
+        "provider": "Kimi Code",
+        "plan": "Max",
+        "monthly_fee_cny": 699.0,
+        "fee_text": "¥699/月",
+        "monthly_tokens_yi": 14.991,
+        "effective_cny_per_yi": 46.628,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/kimi-code-max"
+      },
+      {
+        "provider": "Kimi Code",
+        "plan": "Ultra",
+        "monthly_fee_cny": 1399.0,
+        "fee_text": "¥1399/月",
+        "monthly_tokens_yi": 29.982,
+        "effective_cny_per_yi": 46.6613,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/kimi-code-ultra"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Diet",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 0.992,
+        "effective_cny_per_yi": 67.5403,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-diet"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Small",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 0.572,
+        "effective_cny_per_yi": 69.9301,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-small"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Medium",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 2.858,
+        "effective_cny_per_yi": 69.979,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-medium"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 1000.0,
+        "fee_text": "¥1000/月",
+        "monthly_tokens_yi": 14.286,
+        "effective_cny_per_yi": 69.9986,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-max"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Large",
+        "monthly_fee_cny": 500.0,
+        "fee_text": "¥500/月",
+        "monthly_tokens_yi": 7.142,
+        "effective_cny_per_yi": 70.0084,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-large"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Pro",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 1.863,
+        "effective_cny_per_yi": 71.927,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-pro"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 268.0,
+        "fee_text": "¥268/月（$40）",
+        "monthly_tokens_yi": 3.636,
+        "effective_cny_per_yi": 73.7074,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opencode-go-go-plus"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "旗舰版",
+        "monthly_fee_cny": 700.0,
+        "fee_text": "¥700/月",
+        "monthly_tokens_yi": 7.989,
+        "effective_cny_per_yi": 87.6205,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-flagship"
+      },
+      {
+        "provider": "Synthetic",
+        "plan": "Bigger",
+        "monthly_fee_cny": 2012.0,
+        "fee_text": "¥2012/月（$300）",
+        "monthly_tokens_yi": 21.939,
+        "effective_cny_per_yi": 91.7088,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/synthetic-bigger"
+      },
+      {
+        "provider": "Synthetic",
+        "plan": "Big",
+        "monthly_fee_cny": 604.0,
+        "fee_text": "¥604/月（$90）",
+        "monthly_tokens_yi": 6.576,
+        "effective_cny_per_yi": 91.8491,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/synthetic-big"
+      },
+      {
+        "provider": "Synthetic",
+        "plan": "Standard",
+        "monthly_fee_cny": 201.0,
+        "fee_text": "¥201/月（$30）",
+        "monthly_tokens_yi": 2.182,
+        "effective_cny_per_yi": 92.1173,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/synthetic-standard"
+      },
+      {
+        "provider": "Synthetic",
+        "plan": "Go",
+        "monthly_fee_cny": 60.0,
+        "fee_text": "¥60/月（$9）",
+        "monthly_tokens_yi": 0.636,
+        "effective_cny_per_yi": 94.3396,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/synthetic-go"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Classic",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 1.377,
+        "effective_cny_per_yi": 97.313,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-classic"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "高级版",
+        "monthly_fee_cny": 140.0,
+        "fee_text": "¥140/月",
+        "monthly_tokens_yi": 1.438,
+        "effective_cny_per_yi": 97.3574,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-advanced"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "标准版",
+        "monthly_fee_cny": 70.0,
+        "fee_text": "¥70/月",
+        "monthly_tokens_yi": 0.639,
+        "effective_cny_per_yi": 109.5462,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-standard"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "旗舰版 Ultra",
+        "monthly_fee_cny": 559.0,
+        "fee_text": "¥559/月",
+        "monthly_tokens_yi": 4.167,
+        "effective_cny_per_yi": 134.1493,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-flagship-ultra"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "高级版 Pro+",
+        "monthly_fee_cny": 169.0,
+        "fee_text": "¥169/月",
+        "monthly_tokens_yi": 1.25,
+        "effective_cny_per_yi": 135.2,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-advanced-pro-plus"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "专业版 Pro",
+        "monthly_fee_cny": 59.0,
+        "fee_text": "¥59/月",
+        "monthly_tokens_yi": 0.417,
+        "effective_cny_per_yi": 141.4868,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-pro-pro"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 20×",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 9.316,
+        "effective_cny_per_yi": 143.9459,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-20"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 10×",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 4.658,
+        "effective_cny_per_yi": 144.0532,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-10"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Energy",
+        "monthly_fee_cny": 335.0,
+        "fee_text": "¥335/月（$50）",
+        "monthly_tokens_yi": 2.204,
+        "effective_cny_per_yi": 151.9964,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-energy"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "标准版",
+        "monthly_fee_cny": 106.0,
+        "fee_text": "¥106/月（原价 ¥185/月）",
+        "monthly_tokens_yi": 0.679,
+        "effective_cny_per_yi": 156.1119,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-standard"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "基础版",
+        "monthly_fee_cny": 27.0,
+        "fee_text": "¥27/月（原价 ¥50/月）",
+        "monthly_tokens_yi": 0.17,
+        "effective_cny_per_yi": 158.8235,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-basic"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "旗舰版",
+        "monthly_fee_cny": 821.0,
+        "fee_text": "¥821/月（原价 ¥1274/月）",
+        "monthly_tokens_yi": 5.094,
+        "effective_cny_per_yi": 161.17,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-flagship"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "高级版",
+        "monthly_fee_cny": 278.0,
+        "fee_text": "¥278/月（原价 ¥440/月）",
+        "monthly_tokens_yi": 1.698,
+        "effective_cny_per_yi": 163.722,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-advanced"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Nitro",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 3.802,
+        "effective_cny_per_yi": 176.4861,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-nitro"
+      },
+      {
+        "provider": "妙手",
+        "plan": "专业版",
+        "monthly_fee_cny": 88.0,
+        "fee_text": "¥88/月",
+        "monthly_tokens_yi": 0.463,
+        "effective_cny_per_yi": 190.0648,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/catpaw-pro"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Animal",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 6.612,
+        "effective_cny_per_yi": 202.8131,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-animal"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 0.181,
+        "effective_cny_per_yi": 215.4696,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-lite"
+      },
+      {
+        "provider": "Warp",
+        "plan": "Build",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 0.621,
+        "effective_cny_per_yi": 215.781,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/warp-build"
+      },
+      {
+        "provider": "Warp",
+        "plan": "Max",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 6.21,
+        "effective_cny_per_yi": 215.942,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/warp-max"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 599.0,
+        "fee_text": "¥599/月",
+        "monthly_tokens_yi": 2.773,
+        "effective_cny_per_yi": 216.0115,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-max"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 299.0,
+        "fee_text": "¥299/月",
+        "monthly_tokens_yi": 1.384,
+        "effective_cny_per_yi": 216.0405,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-pro"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 0.458,
+        "effective_cny_per_yi": 216.1572,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-standard"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 0.606,
+        "effective_cny_per_yi": 221.1221,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-plus"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Max",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 6.061,
+        "effective_cny_per_yi": 221.2506,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-max"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Pro",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 3.03,
+        "effective_cny_per_yi": 221.4521,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-pro"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Pro",
+        "monthly_fee_cny": 345.0,
+        "fee_text": "¥345/月（$51.45）",
+        "monthly_tokens_yi": 1.043,
+        "effective_cny_per_yi": 330.7766,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-pro"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Expert",
+        "monthly_fee_cny": 1401.0,
+        "fee_text": "¥1401/月（$208.95）",
+        "monthly_tokens_yi": 4.234,
+        "effective_cny_per_yi": 330.8928,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-expert"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Starter",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$19.95）",
+        "monthly_tokens_yi": 0.404,
+        "effective_cny_per_yi": 331.6832,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-starter"
+      }
+    ],
+    "Qwen4 Max": [
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Pro plan",
+        "monthly_fee_cny": 288.0,
+        "fee_text": "¥288/月（$43）",
+        "monthly_tokens_yi": 18.605,
+        "effective_cny_per_yi": 15.4797,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-pro-plan"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Essential plan",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 4.186,
+        "effective_cny_per_yi": 16.0057,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-essential-plan"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 121.0,
+        "fee_text": "¥121/月（$18）",
+        "monthly_tokens_yi": 7.442,
+        "effective_cny_per_yi": 16.2591,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-standard"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 312.0,
+        "fee_text": "¥312/月",
+        "monthly_tokens_yi": 18.605,
+        "effective_cny_per_yi": 16.7697,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-pro"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 139.0,
+        "fee_text": "¥139/月",
+        "monthly_tokens_yi": 7.442,
+        "effective_cny_per_yi": 18.6778,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-standard"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Go",
+        "monthly_fee_cny": 7.0,
+        "fee_text": "¥7/月（$1）",
+        "monthly_tokens_yi": 0.374,
+        "effective_cny_per_yi": 18.7166,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-go"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Essential",
+        "monthly_fee_cny": 79.0,
+        "fee_text": "¥79/月",
+        "monthly_tokens_yi": 4.186,
+        "effective_cny_per_yi": 18.8724,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-essential"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 1.86,
+        "effective_cny_per_yi": 20.9677,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-lite"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Lite plan",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月（$6）",
+        "monthly_tokens_yi": 1.86,
+        "effective_cny_per_yi": 21.5054,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-lite-plan"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Diet",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 2.233,
+        "effective_cny_per_yi": 30.0045,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-diet"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Classic",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 3.101,
+        "effective_cny_per_yi": 43.2119,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-classic"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Energy",
+        "monthly_fee_cny": 335.0,
+        "fee_text": "¥335/月（$50）",
+        "monthly_tokens_yi": 4.961,
+        "effective_cny_per_yi": 67.5267,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-energy"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "GOAT",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 0.936,
+        "effective_cny_per_yi": 71.5812,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-goat"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 20×",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 18.718,
+        "effective_cny_per_yi": 71.6423,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-20"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 10×",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 9.359,
+        "effective_cny_per_yi": 71.6957,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-10"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 268.0,
+        "fee_text": "¥268/月（$40）",
+        "monthly_tokens_yi": 3.721,
+        "effective_cny_per_yi": 72.0236,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opencode-go-go-plus"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 0.93,
+        "effective_cny_per_yi": 72.043,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/go"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "旗舰版 Ultra",
+        "monthly_fee_cny": 559.0,
+        "fee_text": "¥559/月",
+        "monthly_tokens_yi": 7.233,
+        "effective_cny_per_yi": 77.2847,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-flagship-ultra"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "高级版 Pro+",
+        "monthly_fee_cny": 169.0,
+        "fee_text": "¥169/月",
+        "monthly_tokens_yi": 2.17,
+        "effective_cny_per_yi": 77.8802,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-advanced-pro-plus"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Nitro",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 8.558,
+        "effective_cny_per_yi": 78.4062,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-nitro"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "专业版 Pro",
+        "monthly_fee_cny": 59.0,
+        "fee_text": "¥59/月",
+        "monthly_tokens_yi": 0.723,
+        "effective_cny_per_yi": 81.6044,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-pro-pro"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Pro",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 1.56,
+        "effective_cny_per_yi": 85.8974,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-pro"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Animal",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 14.884,
+        "effective_cny_per_yi": 90.0967,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-animal"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Expert",
+        "monthly_fee_cny": 1401.0,
+        "fee_text": "¥1401/月（$208.95）",
+        "monthly_tokens_yi": 12.341,
+        "effective_cny_per_yi": 113.524,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-expert"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Pro",
+        "monthly_fee_cny": 345.0,
+        "fee_text": "¥345/月（$51.45）",
+        "monthly_tokens_yi": 3.039,
+        "effective_cny_per_yi": 113.5242,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-pro"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Starter",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$19.95）",
+        "monthly_tokens_yi": 1.178,
+        "effective_cny_per_yi": 113.7521,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-starter"
+      }
+    ],
+    "GLM-5.4": [
+      {
+        "provider": "GLM 官网",
+        "plan": "GLM Max",
+        "monthly_fee_cny": 1078.0,
+        "fee_text": "¥1078/月",
+        "monthly_tokens_yi": 42.042,
+        "effective_cny_per_yi": 25.641,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/subscription-glm-web-glm-max"
+      },
+      {
+        "provider": "GLM 官网",
+        "plan": "GLM Pro",
+        "monthly_fee_cny": 538.0,
+        "fee_text": "¥538/月",
+        "monthly_tokens_yi": 18.018,
+        "effective_cny_per_yi": 29.859,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/subscription-glm-web-glm-pro"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 312.0,
+        "fee_text": "¥312/月",
+        "monthly_tokens_yi": 8.236,
+        "effective_cny_per_yi": 37.8825,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-pro"
+      },
+      {
+        "provider": "GLM 官网",
+        "plan": "GLM Lite",
+        "monthly_fee_cny": 118.0,
+        "fee_text": "¥118/月",
+        "monthly_tokens_yi": 3.003,
+        "effective_cny_per_yi": 39.294,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/subscription-glm-web-glm-lite"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 139.0,
+        "fee_text": "¥139/月",
+        "monthly_tokens_yi": 3.294,
+        "effective_cny_per_yi": 42.1979,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-standard"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Essential",
+        "monthly_fee_cny": 79.0,
+        "fee_text": "¥79/月",
+        "monthly_tokens_yi": 1.853,
+        "effective_cny_per_yi": 42.6336,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-essential"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Diet",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 1.42,
+        "effective_cny_per_yi": 47.1831,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-diet"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 0.824,
+        "effective_cny_per_yi": 47.3301,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-lite"
+      },
+      {
+        "provider": "火山方舟 Coding Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 3.407,
+        "effective_cny_per_yi": 58.7027,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/volcengine-coding-plan-pro"
+      },
+      {
+        "provider": "火山方舟 Coding Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 0.681,
+        "effective_cny_per_yi": 58.7372,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/volcengine-coding-plan-lite"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Classic",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 1.972,
+        "effective_cny_per_yi": 67.9513,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-classic"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Medium",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 2.778,
+        "effective_cny_per_yi": 71.9942,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-medium"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Large",
+        "monthly_fee_cny": 500.0,
+        "fee_text": "¥500/月",
+        "monthly_tokens_yi": 6.945,
+        "effective_cny_per_yi": 71.9942,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-large"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 1000.0,
+        "fee_text": "¥1000/月",
+        "monthly_tokens_yi": 13.889,
+        "effective_cny_per_yi": 71.9994,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-max"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Small",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 0.555,
+        "effective_cny_per_yi": 72.0721,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-small"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "旗舰版",
+        "monthly_fee_cny": 700.0,
+        "fee_text": "¥700/月",
+        "monthly_tokens_yi": 8.754,
+        "effective_cny_per_yi": 79.9634,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-flagship"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "高级版",
+        "monthly_fee_cny": 140.0,
+        "fee_text": "¥140/月",
+        "monthly_tokens_yi": 1.576,
+        "effective_cny_per_yi": 88.8325,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-advanced"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "标准版",
+        "monthly_fee_cny": 70.0,
+        "fee_text": "¥70/月",
+        "monthly_tokens_yi": 0.7,
+        "effective_cny_per_yi": 100.0,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-standard"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Energy",
+        "monthly_fee_cny": 335.0,
+        "fee_text": "¥335/月（$50）",
+        "monthly_tokens_yi": 3.156,
+        "effective_cny_per_yi": 106.147,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-energy"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Nitro",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 5.444,
+        "effective_cny_per_yi": 123.255,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-nitro"
+      },
+      {
+        "provider": "Charm Hyper（Crush）",
+        "plan": "Shred Animal",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 9.467,
+        "effective_cny_per_yi": 141.6499,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/charm-hyper-shred-animal"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 0.452,
+        "effective_cny_per_yi": 148.2301,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/go"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 268.0,
+        "fee_text": "¥268/月（$40）",
+        "monthly_tokens_yi": 1.807,
+        "effective_cny_per_yi": 148.3121,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opencode-go-go-plus"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "GOAT",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 0.419,
+        "effective_cny_per_yi": 159.9045,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-goat"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 20×",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 8.384,
+        "effective_cny_per_yi": 159.9475,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-20"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Max 10×",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 4.192,
+        "effective_cny_per_yi": 160.0668,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-max-10"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Pro",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 0.699,
+        "effective_cny_per_yi": 191.7024,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-pro"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 0.602,
+        "effective_cny_per_yi": 222.5914,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-plus"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Max",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 6.024,
+        "effective_cny_per_yi": 222.6096,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-max"
+      },
+      {
+        "provider": "OpenDesign Go",
+        "plan": "Go Pro",
+        "monthly_fee_cny": 671.0,
+        "fee_text": "¥671/月（$100）",
+        "monthly_tokens_yi": 3.012,
+        "effective_cny_per_yi": 222.7756,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opendesign-go-go-pro"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Expert",
+        "monthly_fee_cny": 1401.0,
+        "fee_text": "¥1401/月（$208.95）",
+        "monthly_tokens_yi": 5.994,
+        "effective_cny_per_yi": 233.7337,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-expert"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Pro",
+        "monthly_fee_cny": 345.0,
+        "fee_text": "¥345/月（$51.45）",
+        "monthly_tokens_yi": 1.476,
+        "effective_cny_per_yi": 233.7398,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-pro"
+      },
+      {
+        "provider": "Kilo Pass",
+        "plan": "Starter",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$19.95）",
+        "monthly_tokens_yi": 0.572,
+        "effective_cny_per_yi": 234.2657,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/kilo-pass-starter"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 299.0,
+        "fee_text": "¥299/月",
+        "monthly_tokens_yi": 1.246,
+        "effective_cny_per_yi": 239.9679,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-pro"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 599.0,
+        "fee_text": "¥599/月",
+        "monthly_tokens_yi": 2.496,
+        "effective_cny_per_yi": 239.984,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-max"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 0.412,
+        "effective_cny_per_yi": 240.2913,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-standard"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 0.162,
+        "effective_cny_per_yi": 240.7407,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-lite"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "旗舰版 Ultra",
+        "monthly_fee_cny": 559.0,
+        "fee_text": "¥559/月",
+        "monthly_tokens_yi": 1.853,
+        "effective_cny_per_yi": 301.673,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-flagship-ultra"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "高级版 Pro+",
+        "monthly_fee_cny": 169.0,
+        "fee_text": "¥169/月",
+        "monthly_tokens_yi": 0.556,
+        "effective_cny_per_yi": 303.9568,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-advanced-pro-plus"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "专业版 Pro",
+        "monthly_fee_cny": 59.0,
+        "fee_text": "¥59/月",
+        "monthly_tokens_yi": 0.185,
+        "effective_cny_per_yi": 318.9189,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-pro-pro"
+      }
+    ],
+    "DeepSeek V4.1 Flash": [
+      {
+        "provider": "Command Code",
+        "plan": "GOAT",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 39.924,
+        "effective_cny_per_yi": 1.6782,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-goat"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 39.683,
+        "effective_cny_per_yi": 1.6884,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/go"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Go",
+        "monthly_fee_cny": 7.0,
+        "fee_text": "¥7/月（$1）",
+        "monthly_tokens_yi": 3.992,
+        "effective_cny_per_yi": 1.7535,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-go"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Pro plan",
+        "monthly_fee_cny": 288.0,
+        "fee_text": "¥288/月（$43）",
+        "monthly_tokens_yi": 119.048,
+        "effective_cny_per_yi": 2.4192,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-pro-plan"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Essential plan",
+        "monthly_fee_cny": 67.0,
+        "fee_text": "¥67/月（$10）",
+        "monthly_tokens_yi": 26.786,
+        "effective_cny_per_yi": 2.5013,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-essential-plan"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 121.0,
+        "fee_text": "¥121/月（$18）",
+        "monthly_tokens_yi": 47.619,
+        "effective_cny_per_yi": 2.541,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-standard"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 312.0,
+        "fee_text": "¥312/月",
+        "monthly_tokens_yi": 119.048,
+        "effective_cny_per_yi": 2.6208,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-pro"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 139.0,
+        "fee_text": "¥139/月",
+        "monthly_tokens_yi": 47.619,
+        "effective_cny_per_yi": 2.919,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-standard"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Essential",
+        "monthly_fee_cny": 79.0,
+        "fee_text": "¥79/月",
+        "monthly_tokens_yi": 26.786,
+        "effective_cny_per_yi": 2.9493,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-essential"
+      },
+      {
+        "provider": "Command Code",
+        "plan": "Pro",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 43.917,
+        "effective_cny_per_yi": 3.0512,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/command-code-pro"
+      },
+      {
+        "provider": "阿里·百炼 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 11.905,
+        "effective_cny_per_yi": 3.2759,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/aliyun-bailian-lite"
+      },
+      {
+        "provider": "Alibaba Cloud Token Plan",
+        "plan": "Lite plan",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月（$6）",
+        "monthly_tokens_yi": 11.905,
+        "effective_cny_per_yi": 3.3599,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/alibaba-token-plan-lite-plan"
+      },
+      {
+        "provider": "OpenCode Go",
+        "plan": "Go Plus",
+        "monthly_fee_cny": 268.0,
+        "fee_text": "¥268/月（$40）",
+        "monthly_tokens_yi": 79.365,
+        "effective_cny_per_yi": 3.3768,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/opencode-go-go-plus"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 299.0,
+        "fee_text": "¥299/月",
+        "monthly_tokens_yi": 59.327,
+        "effective_cny_per_yi": 5.0399,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-pro"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 19.643,
+        "effective_cny_per_yi": 5.04,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-standard"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 599.0,
+        "fee_text": "¥599/月",
+        "monthly_tokens_yi": 118.85,
+        "effective_cny_per_yi": 5.04,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-max"
+      },
+      {
+        "provider": "腾讯云 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 7.737,
+        "effective_cny_per_yi": 5.0407,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/tencent-token-plan-personal-lite"
+      },
+      {
+        "provider": "Factory Droid",
+        "plan": "Max",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 258.213,
+        "effective_cny_per_yi": 5.1934,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/factory-droid-max"
+      },
+      {
+        "provider": "百度千帆 Token Plan（积分制）",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 6.845,
+        "effective_cny_per_yi": 5.6976,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-lite"
+      },
+      {
+        "provider": "百度千帆 Token Plan（积分制）",
+        "plan": "Max",
+        "monthly_fee_cny": 600.0,
+        "fee_text": "¥600/月",
+        "monthly_tokens_yi": 98.214,
+        "effective_cny_per_yi": 6.1091,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-max"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "标准版",
+        "monthly_fee_cny": 106.0,
+        "fee_text": "¥106/月（原价 ¥185/月）",
+        "monthly_tokens_yi": 15.821,
+        "effective_cny_per_yi": 6.7,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-standard"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "基础版",
+        "monthly_fee_cny": 27.0,
+        "fee_text": "¥27/月（原价 ¥50/月）",
+        "monthly_tokens_yi": 3.955,
+        "effective_cny_per_yi": 6.8268,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-basic"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "旗舰版 Ultra",
+        "monthly_fee_cny": 559.0,
+        "fee_text": "¥559/月",
+        "monthly_tokens_yi": 81.207,
+        "effective_cny_per_yi": 6.8836,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-flagship-ultra"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "旗舰版",
+        "monthly_fee_cny": 821.0,
+        "fee_text": "¥821/月（原价 ¥1274/月）",
+        "monthly_tokens_yi": 118.659,
+        "effective_cny_per_yi": 6.919,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-flagship"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "高级版 Pro+",
+        "monthly_fee_cny": 169.0,
+        "fee_text": "¥169/月",
+        "monthly_tokens_yi": 24.362,
+        "effective_cny_per_yi": 6.937,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-advanced-pro-plus"
+      },
+      {
+        "provider": "SCNet Token Plan",
+        "plan": "高级版",
+        "monthly_fee_cny": 278.0,
+        "fee_text": "¥278/月（原价 ¥440/月）",
+        "monthly_tokens_yi": 39.553,
+        "effective_cny_per_yi": 7.0285,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/scnet-token-plan-advanced"
+      },
+      {
+        "provider": "Qoder CN（原通义灵码）",
+        "plan": "专业版 Pro",
+        "monthly_fee_cny": 59.0,
+        "fee_text": "¥59/月",
+        "monthly_tokens_yi": 8.121,
+        "effective_cny_per_yi": 7.2651,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/qoder-cn-pro-pro"
+      },
+      {
+        "provider": "百度千帆 Token Plan（积分制）",
+        "plan": "Pro",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 26.786,
+        "effective_cny_per_yi": 7.4666,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-pro"
+      },
+      {
+        "provider": "百度千帆 Token Plan（积分制）",
+        "plan": "Standard",
+        "monthly_fee_cny": 100.0,
+        "fee_text": "¥100/月",
+        "monthly_tokens_yi": 13.095,
+        "effective_cny_per_yi": 7.6365,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-standard"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "旗舰版",
+        "monthly_fee_cny": 700.0,
+        "fee_text": "¥700/月",
+        "monthly_tokens_yi": 87.535,
+        "effective_cny_per_yi": 7.9968,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-flagship"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "高级版",
+        "monthly_fee_cny": 140.0,
+        "fee_text": "¥140/月",
+        "monthly_tokens_yi": 15.756,
+        "effective_cny_per_yi": 8.8855,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-advanced"
+      },
+      {
+        "provider": "WorkBuddy 国内版",
+        "plan": "标准版",
+        "monthly_fee_cny": 70.0,
+        "fee_text": "¥70/月",
+        "monthly_tokens_yi": 7.003,
+        "effective_cny_per_yi": 9.9957,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/workbuddy-standard"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Ultra",
+        "monthly_fee_cny": 699.0,
+        "fee_text": "¥699/月",
+        "monthly_tokens_yi": 59.524,
+        "effective_cny_per_yi": 11.7432,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-ultra"
+      },
+      {
+        "provider": "百度千帆 Token Plan（积分制）",
+        "plan": "Mini",
+        "monthly_fee_cny": 10.0,
+        "fee_text": "¥10/月",
+        "monthly_tokens_yi": 0.833,
+        "effective_cny_per_yi": 12.0048,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-credits-mini"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Pro+",
+        "monthly_fee_cny": 239.0,
+        "fee_text": "¥239/月",
+        "monthly_tokens_yi": 17.857,
+        "effective_cny_per_yi": 13.3841,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-pro-plus"
+      },
+      {
+        "provider": "火山方舟 Coding Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 14.286,
+        "effective_cny_per_yi": 13.9997,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/volcengine-coding-plan-pro"
+      },
+      {
+        "provider": "火山方舟 Coding Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 2.857,
+        "effective_cny_per_yi": 14.0007,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/volcengine-coding-plan-lite"
+      },
+      {
+        "provider": "妙手",
+        "plan": "专业版",
+        "monthly_fee_cny": 88.0,
+        "fee_text": "¥88/月",
+        "monthly_tokens_yi": 5.952,
+        "effective_cny_per_yi": 14.7849,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/catpaw-pro"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Small",
+        "monthly_fee_cny": 40.0,
+        "fee_text": "¥40/月",
+        "monthly_tokens_yi": 2.667,
+        "effective_cny_per_yi": 14.9981,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-small"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 1000.0,
+        "fee_text": "¥1000/月",
+        "monthly_tokens_yi": 66.667,
+        "effective_cny_per_yi": 14.9999,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-max"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Large",
+        "monthly_fee_cny": 500.0,
+        "fee_text": "¥500/月",
+        "monthly_tokens_yi": 33.333,
+        "effective_cny_per_yi": 15.0002,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-large"
+      },
+      {
+        "provider": "火山方舟 Agent Plan",
+        "plan": "Medium",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 13.333,
+        "effective_cny_per_yi": 15.0004,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/volcengine-agent-plan-medium"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Lite",
+        "monthly_fee_cny": 49.0,
+        "fee_text": "¥49/月",
+        "monthly_tokens_yi": 2.976,
+        "effective_cny_per_yi": 16.4651,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-lite"
+      },
+      {
+        "provider": "TRAE 国内版",
+        "plan": "会员 Pro",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 5.952,
+        "effective_cny_per_yi": 16.6331,
+        "basis": "实测推算",
+        "source": "https://mozhenzhen.com/plans/trae-cn-member-pro"
+      },
+      {
+        "provider": "Warp",
+        "plan": "Build",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 7.985,
+        "effective_cny_per_yi": 16.7815,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/warp-build"
+      },
+      {
+        "provider": "Warp",
+        "plan": "Max",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 79.849,
+        "effective_cny_per_yi": 16.7942,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/warp-max"
+      },
+      {
+        "provider": "TRAE 国际版",
+        "plan": "Pro",
+        "monthly_fee_cny": 134.0,
+        "fee_text": "¥134/月（$20）",
+        "monthly_tokens_yi": 4.167,
+        "effective_cny_per_yi": 32.1574,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/trae-intl-pro"
+      },
+      {
+        "provider": "TRAE 国际版",
+        "plan": "Pro+",
+        "monthly_fee_cny": 402.0,
+        "fee_text": "¥402/月（$60）",
+        "monthly_tokens_yi": 12.5,
+        "effective_cny_per_yi": 32.16,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/trae-intl-pro-plus"
+      },
+      {
+        "provider": "TRAE 国际版",
+        "plan": "Ultra",
+        "monthly_fee_cny": 1341.0,
+        "fee_text": "¥1341/月（$200）",
+        "monthly_tokens_yi": 41.667,
+        "effective_cny_per_yi": 32.1837,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/trae-intl-ultra"
+      },
+      {
+        "provider": "优云智算 Coding Plan",
+        "plan": "Ultra 畅享版",
+        "monthly_fee_cny": 999.0,
+        "fee_text": "¥999/月",
+        "monthly_tokens_yi": 15.6,
+        "effective_cny_per_yi": 64.0385,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/compshare-coding-plan-ultra-ultra"
+      },
+      {
+        "provider": "优云智算 Coding Plan",
+        "plan": "Max 高级版",
+        "monthly_fee_cny": 799.0,
+        "fee_text": "¥799/月",
+        "monthly_tokens_yi": 12.4,
+        "effective_cny_per_yi": 64.4355,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/compshare-coding-plan-max-advanced"
+      },
+      {
+        "provider": "优云智算 Coding Plan",
+        "plan": "Mini 迷你版",
+        "monthly_fee_cny": 49.0,
+        "fee_text": "¥49/月",
+        "monthly_tokens_yi": 0.76,
+        "effective_cny_per_yi": 64.4737,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/compshare-coding-plan-mini-mini"
+      },
+      {
+        "provider": "优云智算 Coding Plan",
+        "plan": "Lite 入门版",
+        "monthly_fee_cny": 99.0,
+        "fee_text": "¥99/月",
+        "monthly_tokens_yi": 1.52,
+        "effective_cny_per_yi": 65.1316,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/compshare-coding-plan-lite-lite"
+      },
+      {
+        "provider": "优云智算 Coding Plan",
+        "plan": "Basic 基础版",
+        "monthly_fee_cny": 199.0,
+        "fee_text": "¥199/月",
+        "monthly_tokens_yi": 3.04,
+        "effective_cny_per_yi": 65.4605,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/compshare-coding-plan-basic-basic"
+      },
+      {
+        "provider": "优云智算 Coding Plan",
+        "plan": "Pro 增强版",
+        "monthly_fee_cny": 499.0,
+        "fee_text": "¥499/月",
+        "monthly_tokens_yi": 7.6,
+        "effective_cny_per_yi": 65.6579,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/compshare-coding-plan-pro-plus"
+      },
+      {
+        "provider": "百度千帆 Token Plan（Token 制）",
+        "plan": "Max",
+        "monthly_fee_cny": 600.0,
+        "fee_text": "¥600/月",
+        "monthly_tokens_yi": 7.0,
+        "effective_cny_per_yi": 85.7143,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-max"
+      },
+      {
+        "provider": "百度千帆 Token Plan（Token 制）",
+        "plan": "Pro",
+        "monthly_fee_cny": 200.0,
+        "fee_text": "¥200/月",
+        "monthly_tokens_yi": 2.3,
+        "effective_cny_per_yi": 86.9565,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-pro"
+      },
+      {
+        "provider": "华为云 Token Plan",
+        "plan": "Max",
+        "monthly_fee_cny": 799.0,
+        "fee_text": "¥799/月",
+        "monthly_tokens_yi": 8.8,
+        "effective_cny_per_yi": 90.7955,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/huawei-token-plan-max"
+      },
+      {
+        "provider": "百度千帆 Token Plan（Token 制）",
+        "plan": "Lite",
+        "monthly_fee_cny": 39.0,
+        "fee_text": "¥39/月",
+        "monthly_tokens_yi": 0.42,
+        "effective_cny_per_yi": 92.8571,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-lite"
+      },
+      {
+        "provider": "百度千帆 Token Plan（Token 制）",
+        "plan": "Mini",
+        "monthly_fee_cny": 10.0,
+        "fee_text": "¥10/月",
+        "monthly_tokens_yi": 0.1,
+        "effective_cny_per_yi": 100.0,
+        "basis": "第三方参考",
+        "source": "https://mozhenzhen.com/plans/baidu-qianfan-token-plan-mini"
+      },
+      {
+        "provider": "华为云 Token Plan",
+        "plan": "Pro",
+        "monthly_fee_cny": 399.0,
+        "fee_text": "¥399/月",
+        "monthly_tokens_yi": 3.8,
+        "effective_cny_per_yi": 105.0,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/huawei-token-plan-pro"
+      },
+      {
+        "provider": "华为云 Token Plan",
+        "plan": "Standard",
+        "monthly_fee_cny": 149.0,
+        "fee_text": "¥149/月",
+        "monthly_tokens_yi": 1.3,
+        "effective_cny_per_yi": 114.6154,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/huawei-token-plan-standard"
+      },
+      {
+        "provider": "华为云 Token Plan",
+        "plan": "Lite",
+        "monthly_fee_cny": 59.0,
+        "fee_text": "¥59/月",
+        "monthly_tokens_yi": 0.5,
+        "effective_cny_per_yi": 118.0,
+        "basis": "官方口径",
+        "source": "https://mozhenzhen.com/plans/huawei-token-plan-lite"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# AI 订阅价格监控（价格史 / 变动提醒）
+
+定位：只做「AI 模型订阅套餐」的价格记录与变动提醒，**不做评测、不做推荐排名**。  
+像慢慢买之于商品价格：看现在多少钱、和它自己的历史比是不是真的低、这次变的是什么。
+
+## 监控范围（v1）
+
+| 供应商 | 套餐 | 监测来源 |
+|---|---|---|
+| OpenCode | Go / Go Plus | 官方模型列表 API + Go 文档 |
+| Command Code | GOAT | 官方 GOAT 文档 + 定价页 |
+| 阿里云百炼 | Token Plan 个人版 | 官方帮助中心《Token Plan 个人版订阅与权益》 |
+| 腾讯云 | TokenHub 通用 Token Plan | 官方文档《Token Plan 个人版套餐》 |
+| 火山方舟 | Agent Plan 个人版 | 官方文档《Agent Plan 套餐概览》 |
+| 百度千帆 | Token Plan 个人版（积分制） | 官方文档《Token Plan 个人版》 |
+
+目标模型：**DeepSeek V4.1 Flash** 及 AA 榜单筛出的 6 个模型（见 `data/models.json`，后续扩到其它模型）。
+
+## 原则
+
+- 只抓官网 / 官方文档，日志里保留来源 URL 与抓取时间。
+- 抓不到就标 `unverified`，**不拿旧数冒充新数**。
+- 价格分四层存：目录原价（划线价） / 常规价 / 新客价 / 限时活动价。  
+  「是不是降价」只跟它自己的**常规价**历史比。
+- 不收录 API 中转站，不挂推广链接。
+
+## 数据
+
+- `data/plans.json`：套餐目录与展示字段（静态）。
+- `data/snapshots/YYYY-MM-DD.json`：每日抓取快照（事实字段）。
+- `scripts/track.py --check`：抓取 → 存快照 → 与上一期 diff。
+- `scripts/track.py --report`：打印当前快照摘要。
+
+## 运行
+
+```bash
+python scripts/track.py --check
+python scripts/track.py --report
+```
+
+说明：v1 是本地起步版；GitHub Actions 每日抓取与 Pages 静态页待接入。

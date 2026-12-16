@@ -1,0 +1,61 @@
+{
+  "target_model": "DeepSeek V4.1 Flash",
+  "plans": [
+    {
+      "id": "opencode-go",
+      "provider": "OpenCode",
+      "plan": "Go",
+      "price_usd_month": 10,
+      "url": "https://opencode.ai/docs/console/go/",
+      "notes": "5 小时 20% / 周 50% / 月 100%；Go Plus $40"
+    },
+    {
+      "id": "commandcode-goat",
+      "provider": "Command Code",
+      "plan": "GOAT",
+      "price_usd_month": 10,
+      "url": "https://commandcode.ai/docs/plans/goat",
+      "notes": "5 小时 $20 / 周 $50 / 月 $100；充值额度可结转"
+    },
+    {
+      "id": "bailian-lite",
+      "provider": "阿里云百炼",
+      "plan": "Token Plan 个人版 Lite",
+      "price_cny_month": 39,
+      "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "notes": "20,000 Credits/月；新客限时 19.5；仅限华北2（北京），仅限编程/智能体工具内交互使用"
+    },
+    {
+      "id": "bailian-essential",
+      "provider": "阿里云百炼",
+      "plan": "Token Plan 个人版 Essential",
+      "price_cny_month": 79,
+      "url": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
+      "notes": "45,000 Credits/月；新客限时 39.5"
+    },
+    {
+      "id": "tencent-tokenplan-lite",
+      "provider": "腾讯云",
+      "plan": "TokenHub 通用 Token Plan Lite",
+      "price_cny_month": 39,
+      "url": "https://cloud.tencent.com/document/product/1823/130060",
+      "notes": "780 积分/月"
+    },
+    {
+      "id": "volcengine-agent-small",
+      "provider": "火山方舟",
+      "plan": "Agent Plan Small",
+      "price_cny_month": 40,
+      "url": "https://docs.volcengine.com/docs/ark/agent-plan-personal-plan-overview",
+      "notes": "20,000 AFP/月；周 7,000、5h 2,000；支持 Hermes Agent；文本/向量模型禁止 API 调用"
+    },
+    {
+      "id": "qianfan-tokenplan-lite",
+      "provider": "百度千帆",
+      "plan": "Token Plan 个人版（积分制）Lite",
+      "price_cny_month": 39,
+      "url": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
+      "notes": "11,500 积分/月；新客首购 19.9；仅限交互式编程/智能体工具"
+    }
+  ]
+}
