@@ -130,15 +130,17 @@ def main() -> int:
     tabs, sections = [], []
     for i, name in enumerate(names):
         rows = mv["models"][name]
+        shown = rows[:30]
+        pages = max(1, (len(shown) + 14) // 15)
         trs = []
-        for idx, r in enumerate(rows[:30], 1):
+        for idx, r in enumerate(shown, 1):
             fee_cell = _e(r.get("fee_text") or r.get("monthly_fee_cny") or "")
             if r.get("promo_applied"):
                 fee_cell += f' <span class="promo-pill">{_e(r.get("promo_note"))}</span>'
                 if r.get("regular_monthly_fee_cny") != r.get("monthly_fee_cny"):
                     fee_cell += f'<br><span class="old-fee">原价 {_e(r.get("regular_fee_text"))}</span>'
             trs.append(
-                f"<tr><td class='num'>{idx}</td><td>{_e(r.get('provider'))}</td><td>{_e(r.get('plan'))}</td>"
+                f"<tr data-page='{(idx - 1) // 15 + 1}'><td class='num'>{idx}</td><td>{_e(r.get('provider'))}</td><td>{_e(r.get('plan'))}</td>"
                 f"<td class='fee-cell'>{fee_cell}</td><td class='num'>{_e(r.get('monthly_tokens_yi'))}</td>"
                 f"<td class='num'>{_e(r.get('effective_cny_per_yi'))}</td><td>{_e(r.get('basis'))}</td>"
                 f"<td><a href=\"{_e(r.get('source'))}\">来源</a></td></tr>"
@@ -147,14 +149,23 @@ def main() -> int:
         tabs.append(
             f'<button data-target="m{i}" class="{"active" if i == 0 else ""}">{_e(name)}</button>'
         )
+        pager = ""
+        if pages > 1:
+            pager = (
+                '<div class="pager">'
+                '<button class="pg-prev" disabled>上一页</button>'
+                f'<span class="pg-info">第 1 / {pages} 页</span>'
+                '<button class="pg-next">下一页</button>'
+                '</div>'
+            )
         sections.append(
             f'<section class="model{" active" if i == 0 else ""}" id="m{i}">'
             f'<div class="model-head"><h2>{_e(name)}</h2>'
             f'<span class="badge">AA {_e(meta.get("score", "-"))} · {_e(meta.get("vendor", ""))}</span>'
-            f'<span class="muted">共 {len(rows)} 个含该模型的套餐 · 显示前 30 个</span></div>'
+            f'<span class="muted">共 {len(rows)} 个含该模型的套餐 · 显示前 30 个（每页 15 个）</span></div>'
             "<table><thead><tr><th>#</th><th>供应商</th><th>套餐</th><th>月费</th>"
             "<th>该模型月可用（亿 token）</th><th>折算（元/亿）</th><th>口径</th><th>来源</th></tr></thead>"
-            f"<tbody>{''.join(trs)}</tbody></table></section>"
+            f"<tbody>{''.join(trs)}</tbody></table>{pager}</section>"
         )
 
     snap_time = str(snap.get("fetched_at", "—")).replace("T", " ")[:16]

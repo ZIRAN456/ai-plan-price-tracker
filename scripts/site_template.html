@@ -70,6 +70,11 @@ td:last-child,th:last-child{white-space:nowrap}
 .model-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 2px 6px}
 .model-head h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0}
 .badge{font-family:var(--mono);font-size:10px;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:3px;padding:3px 7px;letter-spacing:.02em}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:12px 2px 4px}
+.pager button{appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:4px;padding:5px 12px;font-size:12px;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pg-info{font-family:var(--mono);font-size:11px;color:var(--muted)}
 footer{max-width:1260px;margin:0 auto;padding:22px 32px 46px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8}
 @media (max-width:760px){
   .topline .inner{padding:11px 18px}.topline .meta{display:none}
@@ -155,6 +160,26 @@ buttons.forEach(b=>b.addEventListener('click',()=>{
   b.classList.add('active');
   document.getElementById(b.dataset.target).classList.add('active');
 }));
+document.querySelectorAll('.model').forEach(section=>{
+  const rows=[...section.querySelectorAll('tbody tr')];
+  const pager=section.querySelector('.pager');
+  if(!pager) return;
+  const pageSize=15;
+  let page=1;
+  const total=Math.max(1,Math.ceil(rows.length/pageSize));
+  const info=pager.querySelector('.pg-info');
+  const prev=pager.querySelector('.pg-prev');
+  const next=pager.querySelector('.pg-next');
+  const render=()=>{
+    rows.forEach((tr,i)=>{tr.style.display=(Math.floor(i/pageSize)+1===page)?'':'none';});
+    info.textContent=`第 ${page} / ${total} 页`;
+    prev.disabled=(page===1);
+    next.disabled=(page===total);
+  };
+  prev.addEventListener('click',()=>{ if(page>1){page-=1;render();} });
+  next.addEventListener('click',()=>{ if(page<total){page+=1;render();} });
+  render();
+});
 </script>
 </body>
 </html>
