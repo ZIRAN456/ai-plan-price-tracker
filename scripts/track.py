@@ -288,6 +288,17 @@ def run_check() -> int:
             print(f"[{date}] {len(changes)} 项变动（对比 {prev_path.stem}）")
             for c in changes:
                 print("  -", c)
+            # append a change log record (one JSON line per changed field)
+            logp = DATA / "changes.jsonl"
+            with logp.open("a", encoding="utf-8") as fh:
+                for c in changes:
+                    prov, rest = c.split(".", 1)
+                    field, vals = rest.split(": ", 1)
+                    oldv, _, newv = vals.partition(" -> ")
+                    fh.write(json.dumps({
+                        "date": date, "provider": prov, "field": field,
+                        "old": oldv, "new": newv, "source": SOURCES.get(prov, ""),
+                    }, ensure_ascii=False) + "\n")
         else:
             print(f"[{date}] 无变动")
     else:
