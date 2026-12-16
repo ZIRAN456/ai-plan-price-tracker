@@ -14,7 +14,7 @@
 | 火山方舟 | Agent Plan 个人版 | 官方文档《Agent Plan 套餐概览》 |
 | 百度千帆 | Token Plan 个人版（积分制） | 官方文档《Token Plan 个人版》 |
 
-目标模型：**DeepSeek V4.1 Flash** 及 AA 榜单筛出的 6 个模型（见 `data/models.json`，后续扩到其它模型）。
+目标模型：**DeepSeek V4.1 Flash** 及 AA 榜单筛出的国内模型（当前 5 个，见 `data/models.json`）。
 
 ## 原则
 
@@ -27,7 +27,7 @@
 ## 数据
 
 - `data/plans.json`：套餐目录与展示字段（静态）。
-- `data/snapshots/YYYY-MM-DD.json`：每日抓取快照（事实字段）。
+- `data/snapshots/YYYY-MM-DD.json`：抓取快照（事实字段；当前每周四 08:00 更新）。
 - `scripts/track.py --check`：抓取 → 存快照 → 与上一期 diff。
 - `scripts/track.py --report`：打印当前快照摘要。
 
@@ -38,4 +38,4 @@ python scripts/track.py --check
 python scripts/track.py --report
 ```
 
-说明：v1 是本地起步版；GitHub Actions 每日抓取与 Pages 静态页待接入。
+更新：GitHub Actions `weekly-refresh` 每周四 08:00（北京时间）依次抓官方价、刷 AA 榜单、重建按模型折算与静态页并提交；GitHub Pages 自动发布。
