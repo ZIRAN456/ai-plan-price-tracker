@@ -53,6 +53,8 @@ td.num{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;
 td:last-child,th:last-child{white-space:nowrap}
 .promo{color:var(--green);font-weight:600;white-space:nowrap}
 .promo-pill{display:inline-block;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green);border-radius:999px;padding:1px 8px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;line-height:1.6;white-space:nowrap}
+.old-fee{color:var(--muted);font-size:11px;text-decoration:line-through;white-space:nowrap}
+.fee-cell{white-space:nowrap}
 .official-table td:nth-child(2),.official-table td:nth-child(3),.official-table td:nth-child(4),.official-table td:nth-child(5){white-space:nowrap}
 .official-table td:nth-child(6){min-width:260px}
 .official-table td:first-child,.official-table th:first-child{white-space:nowrap;min-width:92px}
@@ -132,7 +134,7 @@ footer{max-width:1260px;margin:0 auto;padding:22px 32px 46px;border-top:1px soli
     <span class="hint">口径：{{ASSUMPTION}}</span>
   </div>
   <div class="panel">
-    <p class="note" style="margin-top:12px">折算元/亿 = 月费 ÷ 该模型月可用量。模型清单取 Artificial Analysis 榜单（{{AA_DATE}}），仅作筛选范围，不是本站评测。</p>
+    <p class="note" style="margin-top:12px">折算元/亿 = 月费 ÷ 该模型月可用量；若有已捕获的活动优惠，则按优惠价折算并排序（行内标注活动）。模型清单取 Artificial Analysis 榜单（{{AA_DATE}}），仅作筛选范围，不是本站评测。</p>
     <div class="tabs">{{TABS}}</div>
     {{SECTIONS}}
   </div>

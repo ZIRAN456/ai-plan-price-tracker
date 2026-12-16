@@ -14,6 +14,7 @@ import re
 import sys
 import time
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +78,39 @@ def parse_plan(slug: str) -> dict:
             }
         except ValueError:
             continue
-    return {"fee_text": fee_text, "fee_cny": fee_cny, "quotas": quotas, "source": f"https://mozhenzhen.com/plans/{slug}"}
+    # Plan-level promo: "月付首月享 8 折"
+    first_factor, first_note = None, None
+    fm = re.search(r"月付首月享\s*([\d.]+)\s*折", md)
+    if fm:
+        first_factor = float(fm.group(1)) / 10.0
+        first_note = f"首月{fm.group(1)}折"
+
+    # Model-specific promo: "<model> 当前限时 8 折"
+    model_promos = {}
+    for pm in re.finditer(r"^\s*-\s*([^\s（(]+)\s*当前限时\s*([\d.]+)\s*折", md, re.M):
+        model_promos[pm.group(1).strip()] = (float(pm.group(2)) / 10.0, f"{pm.group(1)} 限时{pm.group(2)}折")
+
+    return {"fee_text": fee_text, "fee_cny": fee_cny, "quotas": quotas, "source": f"https://mozhenzhen.com/plans/{slug}",
+            "first_factor": first_factor, "first_note": first_note, "model_promos": model_promos}
+
+
+def snapshot_promos() -> dict:
+    """Official promo prices captured in the latest daily snapshot, keyed by (provider, plan)."""
+    snaps = sorted((DATA / "snapshots").glob("*.json"))
+    if not snaps:
+        return {}
+    facts = json.loads(snaps[-1].read_text(encoding="utf-8")).get("facts", {})
+    out = {}
+    b = facts.get("bailian", {})
+    for tier, key in (("Lite", "lite"), ("Essential", "essential")):
+        if b.get(key + "_new_cny") is not None:
+            out[("阿里·百炼 Token Plan", tier)] = (float(b[key + "_new_cny"]), "新客首月价")
+    q = facts.get("qianfan", {})
+    labels = {"mini": "Mini", "lite": "Lite", "standard": "Standard", "pro": "Pro", "max": "Max"}
+    for key, label in labels.items():
+        if q.get(key + "_first_cny") is not None:
+            out[("百度千帆 Token Plan（积分制）", label)] = (float(q[key + "_first_cny"]), "新客首购价")
+    return out
 
 
 def main() -> int:
@@ -97,6 +130,7 @@ def main() -> int:
            "models": {alias.get(n, n): [] for n in order}}
 
     plans = load_plans()
+    snap_promo = snapshot_promos()
     for slug, (provider, label) in plans.items():
         try:
             p = parse_plan(slug)
@@ -106,13 +140,44 @@ def main() -> int:
         for mname, q in p["quotas"].items():
             if mname not in out["models"]:
                 continue
+            fee = p["fee_cny"]
+            tokens = q["monthly_tokens_yi"]
+            if not fee or not tokens:
+                continue
+            reg_eff = round(fee / tokens, 4)
+            eff = reg_eff
+            fee_used = fee
+            tokens_used = tokens
+            fee_text_used = p["fee_text"]
+            promo_note = None
+            sp = snap_promo.get((provider, label))
+            if sp:
+                fee_used = sp[0]
+                promo_note = sp[1]
+                fee_text_used = f"¥{fee_used:g}/月"
+                eff = round(fee_used / tokens_used, 4)
+            elif mname in p.get("model_promos", {}):
+                factor, promo_note = p["model_promos"][mname]
+                tokens_used = round(tokens / factor, 4)
+                eff = round(fee / tokens_used, 4)
+            elif p.get("first_factor"):
+                factor = p["first_factor"]
+                fee_used = round(fee * factor, 2)
+                promo_note = p["first_note"]
+                fee_text_used = f"¥{fee_used:g}/月"
+                eff = round(fee_used / tokens_used, 4)
             entry = {
                 "provider": provider,
                 "plan": label,
-                "monthly_fee_cny": p["fee_cny"],
-                "fee_text": p["fee_text"],
-                "monthly_tokens_yi": q["monthly_tokens_yi"],
-                "effective_cny_per_yi": round(p["fee_cny"] / q["monthly_tokens_yi"], 4) if p["fee_cny"] else None,
+                "monthly_fee_cny": fee_used,
+                "fee_text": fee_text_used,
+                "regular_monthly_fee_cny": fee,
+                "regular_fee_text": p["fee_text"],
+                "promo_applied": promo_note is not None,
+                "promo_note": promo_note,
+                "monthly_tokens_yi": tokens_used,
+                "effective_cny_per_yi": eff,
+                "regular_effective_cny_per_yi": reg_eff,
                 "basis": q["basis"],
                 "source": p["source"],
             }
@@ -121,7 +186,7 @@ def main() -> int:
 
     for mname, rows in out["models"].items():
         rows.sort(key=lambda r: (r["effective_cny_per_yi"] is None, r["effective_cny_per_yi"] or 1e9))
-    out["captured_at"] = "2026-12-16"
+    out["captured_at"] = datetime.now().astimezone().strftime("%Y-%m-%d")
     path = DATA / "model_value.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {path}")

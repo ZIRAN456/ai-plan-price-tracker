@@ -132,10 +132,14 @@ def main() -> int:
         rows = mv["models"][name]
         trs = []
         for idx, r in enumerate(rows[:30], 1):
-            fee = r.get("fee_text") or r.get("monthly_fee_cny") or ""
+            fee_cell = _e(r.get("fee_text") or r.get("monthly_fee_cny") or "")
+            if r.get("promo_applied"):
+                fee_cell += f' <span class="promo-pill">{_e(r.get("promo_note"))}</span>'
+                if r.get("regular_monthly_fee_cny") != r.get("monthly_fee_cny"):
+                    fee_cell += f'<br><span class="old-fee">原价 {_e(r.get("regular_fee_text"))}</span>'
             trs.append(
                 f"<tr><td class='num'>{idx}</td><td>{_e(r.get('provider'))}</td><td>{_e(r.get('plan'))}</td>"
-                f"<td class='num'>{_e(fee)}</td><td class='num'>{_e(r.get('monthly_tokens_yi'))}</td>"
+                f"<td class='fee-cell'>{fee_cell}</td><td class='num'>{_e(r.get('monthly_tokens_yi'))}</td>"
                 f"<td class='num'>{_e(r.get('effective_cny_per_yi'))}</td><td>{_e(r.get('basis'))}</td>"
                 f"<td><a href=\"{_e(r.get('source'))}\">来源</a></td></tr>"
             )
