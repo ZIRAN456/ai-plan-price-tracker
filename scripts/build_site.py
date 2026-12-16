@@ -29,40 +29,41 @@ def official_rows(snap: dict) -> list[tuple]:
     rows = []
     o = f.get("opencode", {})
     if o:
-        rows.append(("OpenCode", "Go", f"${o.get('go_price_usd')}", f"Flash 月额度 ${o.get('flash_monthly_go_usd')}",
+        rows.append(("OpenCode", "Go", f"${o.get('go_price_usd')}", "—",
+                     f"Flash 月额度 ${o.get('flash_monthly_go_usd')}",
                      "5h 20% / 周 50% / 月 100%", SOURCE_BY_PROVIDER["opencode"]))
-        rows.append(("OpenCode", "Go Plus", f"${o.get('go_plus_price_usd')}", f"Flash 月额度 ${o.get('flash_monthly_go_plus_usd')}",
+        rows.append(("OpenCode", "Go Plus", f"${o.get('go_plus_price_usd')}", "—",
+                     f"Flash 月额度 ${o.get('flash_monthly_go_plus_usd')}",
                      "同上", SOURCE_BY_PROVIDER["opencode"]))
     c = f.get("commandcode", {})
     if c:
-        rows.append(("Command Code", "GOAT", f"${c.get('goat_price_usd')}",
+        rows.append(("Command Code", "GOAT", f"${c.get('goat_price_usd')}", "—",
                      f"Flash 额度 ${c.get('flash_allowance_usd')}；月池 ${c.get('goat_monthly_usd')}",
                      f"5h ${c.get('goat_5h_usd')} / 周 ${c.get('goat_weekly_usd')}；充值额度可结转",
                      SOURCE_BY_PROVIDER["commandcode"]))
     b = f.get("bailian", {})
     if b:
         for tier, key in (("Lite", "lite"), ("Essential", "essential"), ("Standard", "standard"), ("Pro", "pro")):
-            fee = f"¥{b.get(key + '_price_cny')}"
-            if tier in ("Lite", "Essential"):
-                fee += f"（新客 {b.get(key + '_new_cny', '—')}）"
+            promo = f"新客 ¥{b.get(key + '_new_cny')}" if tier in ("Lite", "Essential") else "—"
             credits = f"{b.get(key + '_credits'):,} Credits/月" if b.get(key + "_credits") else "—"
-            rows.append(("阿里云百炼", f"Token Plan {tier}", fee, credits,
+            rows.append(("阿里云百炼", f"Token Plan {tier}", f"¥{b.get(key + '_price_cny')}", promo, credits,
                          "华北2（北京）；仅限交互式编程/智能体工具；夜间 22-08 折扣", SOURCE_BY_PROVIDER["bailian"]))
     tx = f.get("tencent", {})
     if tx:
         for tier, key in (("Lite", "lite"), ("Standard", "standard"), ("Pro", "pro"), ("Max", "max")):
-            rows.append(("腾讯云", f"Token Plan {tier}", f"¥{tx.get(key + '_price_cny')}",
+            rows.append(("腾讯云", f"Token Plan {tier}", f"¥{tx.get(key + '_price_cny')}", "—",
                          f"{tx.get(key + '_credits'):,} 积分/月", "仅限交互式使用；积分不结转", SOURCE_BY_PROVIDER["tencent"]))
     v = f.get("volcengine", {})
     if v:
         for tier, key in (("Small", "small"), ("Medium", "medium"), ("Large", "large"), ("Max", "max")):
-            rows.append(("火山方舟", f"Agent Plan {tier}", f"¥{v.get(key + '_price_cny')}",
+            rows.append(("火山方舟", f"Agent Plan {tier}", f"¥{v.get(key + '_price_cny')}", "—",
                          f"{v.get(key + '_afp_month'):,} AFP/月（5h {v.get(key + '_afp_5h'):,} / 周 {v.get(key + '_afp_week'):,}）",
                          "支持 Hermes Agent；文本/向量模型禁止 API 调用", SOURCE_BY_PROVIDER["volcengine"]))
     q = f.get("qianfan", {})
     if q:
         for tier, key in (("Mini", "mini"), ("Lite", "lite"), ("Standard", "standard"), ("Pro", "pro"), ("Max", "max")):
-            rows.append(("百度千帆", f"Token Plan 积分制 {tier}", f"¥{q.get(key + '_price_cny')}（首购 {q.get(key + '_first_cny', '—')}）",
+            promo = f"首购 ¥{q.get(key + '_first_cny')}" if q.get(key + "_first_cny") is not None else "—"
+            rows.append(("百度千帆", f"Token Plan 积分制 {tier}", f"¥{q.get(key + '_price_cny')}", promo,
                          f"{q.get(key + '_credits'):,} 积分/月", "仅限交互式编程/智能体工具；夜间 22-08 2折",
                          SOURCE_BY_PROVIDER["qianfan"]))
     return rows
@@ -78,9 +79,9 @@ def main() -> int:
     snap = json.loads(snaps[-1].read_text(encoding="utf-8")) if snaps else {}
     off_rows = official_rows(snap)
     off_tr = "".join(
-        f"<tr><td>{_e(p)}</td><td>{_e(plan)}</td><td>{_e(fee)}</td><td>{_e(quota)}</td>"
+        f"<tr><td>{_e(p)}</td><td>{_e(plan)}</td><td>{_e(regular)}</td><td>{_e(promo)}</td><td>{_e(quota)}</td>"
         f"<td>{_e(note)}</td><td><a href=\"{_e(url)}\">来源</a></td></tr>"
-        for p, plan, fee, quota, note, url in off_rows
+        for p, plan, regular, promo, quota, note, url in off_rows
     )
 
     chg_path = DATA / "changes.jsonl"
@@ -155,9 +156,9 @@ footer{{color:#666;font-size:12px;margin-top:20px}}
 <p>官方套餐价格（每日快照）+ 按模型折算视图。按模型额度视图来自模真真公开套餐页（CC-BY-4.0，{html.escape(str(mv.get('captured_at','')))}）；模型清单取自 Artificial Analysis 榜单（{html.escape(str(models.get('captured_at','')))}）。不构成购买建议。</p>
 
 <h3>官方套餐价格（最新快照 · {html.escape(str(snap.get('fetched_at','')))}）</h3>
-<div class="card"><table><thead><tr><th>供应商</th><th>套餐</th><th>月费</th><th>额度</th><th>关键规则</th><th>来源</th></tr></thead>
-<tbody>{off_tr or '<tr><td colspan="6">暂无快照</td></tr>'}</tbody></table>
-<p class="note">月费为常规价；活动价/首购价见括号或原始快照。原始数据：<a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/snapshots/{html.escape(snap_name)}">data/snapshots/{html.escape(snap_name)}</a></p></div>
+<div class="card"><table><thead><tr><th>供应商</th><th>套餐</th><th>常规价</th><th>活动/折扣价</th><th>额度</th><th>关键规则</th><th>来源</th></tr></thead>
+<tbody>{off_tr or '<tr><td colspan="7">暂无快照</td></tr>'}</tbody></table>
+<p class="note">常规价 = 当前目录/续费价；活动/折扣价 = 首购、新客或限时价（未列则无已捕获活动）。夜间减免等按量折扣写在“关键规则”。原始数据：<a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/snapshots/{html.escape(snap_name)}">data/snapshots/{html.escape(snap_name)}</a></p></div>
 
 <h3>价格变动记录</h3>
 <div class="card"><table><thead><tr><th>日期</th><th>供应商</th><th>字段</th><th>旧值</th><th>新值</th><th>来源</th></tr></thead>
