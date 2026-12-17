@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "metric": "Artificial Analysis Intelligence Index",
-  "captured_at": "2026-12-16",
+  "captured_at": "2026-12-17",
   "rule": "国内厂商中 AA 分高于最高分 DeepSeek 模型的模型，加最高分 DeepSeek 模型",
   "deepseek_top_score": 41,
   "models": [
@@ -24,13 +24,6 @@
       "name": "Qwen4 Max",
       "score": 43,
       "vendor": "阿里",
-      "domestic": true
-    },
-    {
-      "id": "glm-5-4-max",
-      "name": "GLM-5.4 Max",
-      "score": 42,
-      "vendor": "智谱",
       "domestic": true
     },
     {
