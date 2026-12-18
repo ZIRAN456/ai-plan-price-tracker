@@ -177,6 +177,7 @@ def main() -> int:
     replacements = {
         "SNAP_TIME": _e(snap_time),
         "CHANGE_COUNT": str(len(chgs)),
+        "MODEL_COUNT": str(len(names)),
         "OFFICIAL_TABLE": official_table(snap),
         "SNAP_FILE": _e(snaps[-1].name if snaps else "—"),
         "CHANGE_TABLE": change_table(chgs),

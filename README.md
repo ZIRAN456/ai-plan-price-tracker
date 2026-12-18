@@ -14,7 +14,7 @@
 | 火山方舟 | Agent Plan 个人版 | 官方文档《Agent Plan 套餐概览》 |
 | 百度千帆 | Token Plan 个人版（积分制） | 官方文档《Token Plan 个人版》 |
 
-目标模型：**DeepSeek V4.1 Flash** 及 AA 榜单筛出的国内模型（当前 5 个，见 `data/models.json`）。
+目标模型：**DeepSeek V4.1 Flash** 及 AA 榜单筛出的国内模型（当前 4 个，见 `data/models.json`）。
 
 ## 原则
 
