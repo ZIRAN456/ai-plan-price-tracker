@@ -113,6 +113,11 @@ def main() -> int:
     mv = json.loads((DATA / "model_value.json").read_text(encoding="utf-8"))
     names = list(mv["models"].keys())
     model_meta = {m["name"]: m for m in models["models"]}
+    # 模真真 uses short model names; AA uses full snapshot names.
+    aa_aliases = {
+        "MiniMax-M4": "MiniMax-M4 Max",
+        "DeepSeek V4.1 Flash": "DeepSeek V4.1 Flash 1214 Max",
+    }
 
     snaps = sorted(SNAP_DIR.glob("*.json")) if SNAP_DIR.exists() else []
     snap = json.loads(snaps[-1].read_text(encoding="utf-8")) if snaps else {}
@@ -145,7 +150,7 @@ def main() -> int:
                 f"<td class='num'>{_e(r.get('effective_cny_per_yi'))}</td><td>{_e(r.get('basis'))}</td>"
                 f"<td><a href=\"{_e(r.get('source'))}\">来源</a></td></tr>"
             )
-        meta = model_meta.get(name, {})
+        meta = model_meta.get(aa_aliases.get(name, name), {})
         tabs.append(
             f'<button data-target="m{i}" class="{"active" if i == 0 else ""}">{_e(name)}</button>'
         )

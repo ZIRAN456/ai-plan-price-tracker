@@ -92,15 +92,20 @@ def parse_commandcode() -> dict:
         r"\| GOAT \| \$(\d+) \| Up to \$(\d+) of usage \| Up to \$(\d+) \| Up to \$(\d+) \|",
         md,
     )
-    prices = [int(x) for x in re.findall(r"\$\s*(\d+)\s*可用于\s*DeepSeek V4\.1 Flash", txt)]
-    price = re.search(r"GOAT\s*\$(\d+)\s*/月", txt)
+    # Only the GOAT per-model allowance is relevant; the page also lists Max ($150)
+    # and Pro ($110), so taking max() would incorrectly turn GOAT into $150.
+    fm = re.search(
+        r"按模型限额\s*\$?\s*(\d+)\s*可用于\s*DeepSeek V4\.1 Flash",
+        txt,
+    )
+    price = re.search(r"GOAT\s*\$\s*(\d+)\s*/月", txt)
     return {
         "goat_price_usd": _int(mm.group(1)) if mm else (_int(price.group(1)) if price else None),
         "goat_monthly_cap_usd": _int(mm.group(2)) if mm else None,
         "goat_5h_usd": _int(mm.group(3)) if mm else None,
         "goat_weekly_usd": _int(mm.group(4)) if mm else None,
         "goat_monthly_usd": _int(mm.group(2)) if mm else None,
-        "flash_allowance_usd": max(prices) if prices else None,
+        "flash_allowance_usd": _int(fm.group(1)) if fm else None,
     }
 
 
@@ -236,7 +241,7 @@ PARSERS = {
 
 SOURCES = {
     "opencode": "https://opencode.ai/docs/console/go/ + /inference/go/v1/models",
-    "commandcode": "https://commandcode.ai/zh/pricing + pricing-limits",
+    "commandcode": "https://commandcode.ai/zh/pricing",
     "bailian": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview",
     "tencent": "https://cloud.tencent.com/document/product/1823/130060",
     "volcengine": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md",

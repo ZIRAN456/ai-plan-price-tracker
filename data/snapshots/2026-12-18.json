@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "fetched_at": "2026-12-18T13:53:19+08:00",
+  "fetched_at": "2026-12-18T14:06:41+08:00",
   "facts": {
     "opencode": {
       "go_price_usd": 10,
@@ -18,7 +18,7 @@
       "goat_5h_usd": 20,
       "goat_weekly_usd": 50,
       "goat_monthly_usd": 100,
-      "flash_allowance_usd": 150
+      "flash_allowance_usd": 100
     },
     "bailian": {
       "lite_price_cny": 39,
