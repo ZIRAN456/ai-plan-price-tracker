@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "fetched_at": "2026-12-18T13:48:36+08:00",
+  "fetched_at": "2026-12-18T13:53:19+08:00",
   "facts": {
     "opencode": {
       "go_price_usd": 10,
@@ -44,6 +44,25 @@
       "max_price_cny": 599,
       "lists_deepseek_v4_1_flash": true
     },
+    "volcengine": {
+      "small_price_cny": 40,
+      "small_afp_month": 20000,
+      "small_afp_week": 7000,
+      "small_afp_5h": 2000,
+      "medium_price_cny": 200,
+      "medium_afp_month": 100000,
+      "medium_afp_week": 35000,
+      "medium_afp_5h": 10000,
+      "large_price_cny": 500,
+      "large_afp_month": 250000,
+      "large_afp_week": 87500,
+      "large_afp_5h": 25000,
+      "max_price_cny": 1000,
+      "max_afp_month": 500000,
+      "max_afp_week": 175000,
+      "max_afp_5h": 50000,
+      "lists_hermes_agent": true
+    },
     "qianfan": {
       "mini_tokens": "1000万",
       "mini_credits": 1400,
@@ -67,7 +86,5 @@
       "deepseek_v4_1_flash_night_2x": false
     }
   },
-  "errors": {
-    "volcengine": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
-  }
+  "errors": {}
 }
