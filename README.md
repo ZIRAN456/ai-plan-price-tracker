@@ -27,7 +27,7 @@
 ## 数据
 
 - `data/plans.json`：套餐目录与展示字段（静态）。
-- `data/snapshots/YYYY-MM-DD.json`：抓取快照（事实字段；当前每周四 08:00 更新）。
+- `data/snapshots/YYYY-MM-DD.json`：抓取快照（事实字段；当前每天 12:00 更新）。
 - `scripts/track.py --check`：抓取 → 存快照 → 与上一期 diff。
 - `scripts/track.py --report`：打印当前快照摘要。
 
@@ -38,4 +38,4 @@ python scripts/track.py --check
 python scripts/track.py --report
 ```
 
-更新：GitHub Actions `weekly-refresh` 每周四 08:00（北京时间）依次抓官方价、刷 AA 榜单、重建按模型折算与静态页并提交；GitHub Pages 自动发布。
+更新：GitHub Actions `daily-refresh` 每天 12:00（北京时间）依次抓官方价、刷 AA 榜单、重建按模型折算与静态页并提交；GitHub Pages 自动发布。
