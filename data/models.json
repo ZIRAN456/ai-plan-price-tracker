@@ -1,35 +1,35 @@
 {
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "metric": "Artificial Analysis Intelligence Index",
-  "captured_at": "2026-12-18",
+  "captured_at": "2026-12-19",
   "rule": "国内厂商中 AA 分高于最高分 DeepSeek 模型的模型，加最高分 DeepSeek 模型",
-  "deepseek_top_score": 41,
+  "deepseek_top_score": 38,
   "models": [
     {
       "id": "kimi-k3-1-pro",
       "name": "Kimi K3.1 Pro",
-      "score": 47,
+      "score": 43,
       "vendor": "月之暗面",
       "domestic": true
     },
     {
       "id": "minimax-m4-max",
       "name": "MiniMax-M4 Max",
-      "score": 47,
+      "score": 43,
       "vendor": "MiniMax",
       "domestic": true
     },
     {
       "id": "qwen4-max",
       "name": "Qwen4 Max",
-      "score": 43,
+      "score": 39,
       "vendor": "阿里",
       "domestic": true
     },
     {
       "id": "deepseek-v4-1-flash-1214-max",
       "name": "DeepSeek V4.1 Flash 1214 Max",
-      "score": 41,
+      "score": 38,
       "vendor": "DeepSeek",
       "domestic": true
     }
