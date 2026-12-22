@@ -1,8 +1,7 @@
 name: daily-refresh
 
 on:
-  schedule:
-    - cron: "0 4 * * *"   # 12:00 CST (04:00 UTC)
+  # 12:00 CST 由本机 Hermes cron 调 workflow_dispatch 触发（GitHub 自带 schedule 实测晚 6–7.5 小时）
   workflow_dispatch:
 
 permissions:

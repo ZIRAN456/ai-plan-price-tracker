@@ -38,4 +38,4 @@ python scripts/track.py --check
 python scripts/track.py --report
 ```
 
-更新：GitHub Actions `daily-refresh` 每天 12:00（北京时间）依次抓官方价、刷 AA 榜单、重建按模型折算与静态页并提交；GitHub Pages 自动发布。
+更新：每天 12:00（北京时间）由本机 Hermes cron 调 GitHub Actions `workflow_dispatch` 触发 `daily-refresh`，依次抓官方价、刷 AA 榜单、重建按模型折算与静态页并提交；GitHub Pages 自动发布。GitHub 端不再挂 schedule（实测会晚 6–7.5 小时）。
