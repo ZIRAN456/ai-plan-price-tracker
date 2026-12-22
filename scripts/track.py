@@ -259,6 +259,9 @@ def latest_snapshot(before_date: str):
 def diff_facts(old: dict, new: dict) -> list[str]:
     changes = []
     for prov, facts in new.items():
+        if prov not in old:
+            # previous snapshot lacked this source (fetch failure); do not log fake None -> value diffs
+            continue
         of = old.get(prov, {})
         for k, v in facts.items():
             if k in ("unverified",):
@@ -288,6 +291,9 @@ def run_check() -> int:
     prev_path = latest_snapshot(date)
     if prev_path:
         old = json.loads(prev_path.read_text(encoding="utf-8"))
+        missing = sorted(p for p in snap["facts"] if p not in old.get("facts", {}))
+        if missing:
+            print("上一期缺源，跳过 diff：", ", ".join(missing))
         changes = diff_facts(old.get("facts", {}), snap["facts"])
         if changes:
             print(f"[{date}] {len(changes)} 项变动（对比 {prev_path.stem}）")
