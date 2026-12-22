@@ -128,6 +128,7 @@ def main() -> int:
     # Map AA display names to MoZhenZhen table model names
     alias = {
         "MiniMax-M4 Max": "MiniMax-M4",
+        "Kimi K3.1 Pro Max": "Kimi K3.1 Pro",
         "Kimi K3.1 Pro": "Kimi K3.1 Pro",
         "Qwen4 Max": "Qwen4 Max",
         "GLM-5.4 Max": "GLM-5.4",

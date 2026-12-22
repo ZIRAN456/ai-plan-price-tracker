@@ -117,6 +117,7 @@ def main() -> int:
     aa_aliases = {
         "MiniMax-M4": "MiniMax-M4 Max",
         "DeepSeek V4.1 Flash": "DeepSeek V4.1 Flash 1214 Max",
+        "Kimi K3.1 Pro": "Kimi K3.1 Pro Max",
     }
 
     snaps = sorted(SNAP_DIR.glob("*.json")) if SNAP_DIR.exists() else []
