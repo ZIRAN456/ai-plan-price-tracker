@@ -1,0 +1,17 @@
+{"date": "2026-12-22", "provider": "volcengine", "field": "small_price_cny", "old": "None", "new": "40", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "small_afp_month", "old": "None", "new": "20000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "small_afp_week", "old": "None", "new": "7000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "small_afp_5h", "old": "None", "new": "2000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "medium_price_cny", "old": "None", "new": "200", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "medium_afp_month", "old": "None", "new": "100000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "medium_afp_week", "old": "None", "new": "35000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "medium_afp_5h", "old": "None", "new": "10000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "large_price_cny", "old": "None", "new": "500", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "large_afp_month", "old": "None", "new": "250000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "large_afp_week", "old": "None", "new": "87500", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "large_afp_5h", "old": "None", "new": "25000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "max_price_cny", "old": "None", "new": "1000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "max_afp_month", "old": "None", "new": "500000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "max_afp_week", "old": "None", "new": "175000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "max_afp_5h", "old": "None", "new": "50000", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
+{"date": "2026-12-22", "provider": "volcengine", "field": "lists_hermes_agent", "old": "None", "new": "True", "source": "https://docs.volcengine.com/docs/zh/ark/agent-plan-personal-plan-overview.md"}
