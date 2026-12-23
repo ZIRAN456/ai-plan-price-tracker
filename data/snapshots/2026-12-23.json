@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-23",
+  "fetched_at": "2026-12-23T12:00:55+08:00",
+  "facts": {
+    "opencode": {
+      "go_price_usd": 10,
+      "go_plus_price_usd": 40,
+      "flash_monthly_go_usd": 100,
+      "flash_monthly_go_plus_usd": 200,
+      "flash_input_usd_m": 0.15,
+      "flash_cache_read_usd_m": 0.003,
+      "flash_output_usd_m": 0.6,
+      "peak_factor": 2
+    },
+    "commandcode": {
+      "goat_price_usd": 10,
+      "goat_monthly_cap_usd": 100,
+      "goat_5h_usd": 20,
+      "goat_weekly_usd": 50,
+      "goat_monthly_usd": 100,
+      "flash_allowance_usd": 100
+    },
+    "bailian": {
+      "lite_price_cny": 39,
+      "lite_new_cny": 19.5,
+      "essential_price_cny": 79,
+      "essential_new_cny": 39.5,
+      "standard_price_cny": 139,
+      "pro_price_cny": 312,
+      "lite_credits": 20000,
+      "essential_credits": 45000,
+      "standard_credits": 80000,
+      "pro_credits": 200000,
+      "night_discount_deepseek_5x": true
+    },
+    "tencent": {
+      "lite_credits": 780,
+      "lite_price_cny": 39,
+      "standard_credits": 1980,
+      "standard_price_cny": 99,
+      "pro_credits": 5980,
+      "pro_price_cny": 299,
+      "max_credits": 11980,
+      "max_price_cny": 599,
+      "lists_deepseek_v4_1_flash": true
+    },
+    "volcengine": {
+      "small_price_cny": 40,
+      "small_afp_month": 20000,
+      "small_afp_week": 7000,
+      "small_afp_5h": 2000,
+      "medium_price_cny": 200,
+      "medium_afp_month": 100000,
+      "medium_afp_week": 35000,
+      "medium_afp_5h": 10000,
+      "large_price_cny": 500,
+      "large_afp_month": 250000,
+      "large_afp_week": 87500,
+      "large_afp_5h": 25000,
+      "max_price_cny": 1000,
+      "max_afp_month": 500000,
+      "max_afp_week": 175000,
+      "max_afp_5h": 50000,
+      "lists_hermes_agent": true
+    },
+    "qianfan": {
+      "mini_tokens": "1000万",
+      "mini_credits": 1400,
+      "mini_price_cny": 9.9,
+      "lite_tokens": "4200万",
+      "lite_credits": 11500,
+      "lite_price_cny": 39,
+      "standard_credits": 22000,
+      "standard_price_cny": 100,
+      "pro_tokens": "2.3亿",
+      "pro_credits": 45000,
+      "pro_price_cny": 200,
+      "max_tokens": "7亿",
+      "max_credits": 165000,
+      "max_price_cny": 600,
+      "mini_first_cny": 4.9,
+      "lite_first_cny": 19.9,
+      "standard_first_cny": 49.9,
+      "pro_first_cny": 99.9,
+      "max_first_cny": 299.9,
+      "deepseek_v4_1_flash_night_2x": false
+    }
+  },
+  "errors": {}
+}
