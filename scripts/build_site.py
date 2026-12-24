@@ -164,11 +164,13 @@ def main() -> int:
                 '<button class="pg-next">下一页</button>'
                 '</div>'
             )
+        hidden_promo = sum(1 for r in rows[30:] if r.get("promo_applied"))
+        promo_hint = f" · 前 30 名之外另有 {hidden_promo} 个活动价套餐" if hidden_promo else ""
         sections.append(
             f'<section class="model{" active" if i == 0 else ""}" id="m{i}">'
             f'<div class="model-head"><h2>{_e(name)}</h2>'
             f'<span class="badge">AA {_e(meta.get("score", "-"))} · {_e(meta.get("vendor", ""))}</span>'
-            f'<span class="muted">共 {len(rows)} 个含该模型的套餐 · 显示前 30 个（每页 15 个）</span></div>'
+            f'<span class="muted">共 {len(rows)} 个含该模型的套餐 · 显示前 30 个（每页 15 个）{_e(promo_hint)}</span></div>'
             "<table><thead><tr><th>#</th><th>供应商</th><th>套餐</th><th>月费</th>"
             "<th>该模型月可用（亿 token）</th><th>折算（元/亿）</th><th>口径</th><th>来源</th></tr></thead>"
             f"<tbody>{''.join(trs)}</tbody></table>{pager}</section>"

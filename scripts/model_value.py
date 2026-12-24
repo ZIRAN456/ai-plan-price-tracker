@@ -67,6 +67,15 @@ def parse_plan(slug: str) -> dict:
     mf = re.search(r"¥\s*([\d,.]+)", fee_text)
     fee_cny = float(mf.group(1).replace(",", "")) if mf else None
 
+    # Discounted list price, e.g. "¥27/月（原价 ¥50/月）" -> promo 27 vs regular 50
+    regular_fee_cny, regular_fee_text, orig_promo_note = None, None, None
+    mo = re.search(r"[（(]\s*原价\s*¥\s*([\d,.]+)\s*/\s*月\s*[）)]", fee_text)
+    if mo:
+        regular_fee_cny = float(mo.group(1).replace(",", ""))
+        regular_fee_text = f"¥{mo.group(1)}/月"
+        fee_text = re.sub(r"\s*[（(]\s*原价[^）)]*[）)]", "", fee_text).strip()
+        orig_promo_note = "限时价"
+
     quotas = {}
     sec = md.split("主力模型月可用额度估算", 1)[1] if "主力模型月可用额度估算" in md else ""
     for line in sec.splitlines():
@@ -100,8 +109,40 @@ def parse_plan(slug: str) -> dict:
         model_promos[pm.group(1).strip()] = (float(pm.group(2)) / 10.0, f"{pm.group(1)} 限时{pm.group(2)}折")
 
     return {"fee_text": fee_text, "fee_cny": fee_cny, "quotas": quotas, "source": f"https://mozhenzhen.com/plans/{slug}",
+            "regular_fee_cny": regular_fee_cny, "regular_fee_text": regular_fee_text, "orig_promo_note": orig_promo_note,
             "first_factor": first_factor, "first_note": first_note, "model_promos": model_promos}
 
+
+# MoZhenZhen renamed some quota rows with a build date suffix,
+# e.g. "DeepSeek V4.1 Flash 1214" / "DeepSeek V4.1 Flash 1017".
+# Normalize to the canonical tracked name, preferring the undated row
+# and otherwise the newest dated build, so a plan counts once.
+DATED_RE = re.compile(r"^(.+?)\s+(\d{4})$")
+
+
+def canonical_model(raw: str) -> str:
+    m = DATED_RE.match(raw.strip())
+    return m.group(1).strip() if m else raw.strip()
+
+
+def fold_quotas(quotas: dict) -> dict:
+    """Collapse dated variants of the same model into one entry per canonical name."""
+    by_canon: dict[str, list] = {}
+    for raw, q in quotas.items():
+        by_canon.setdefault(canonical_model(raw), []).append((raw, q))
+    out = {}
+    for canon, items in by_canon.items():
+        exact = [q for raw, q in items if raw.strip() == canon]
+        if exact:
+            out[canon] = exact[0]
+            continue
+        dated = []
+        for raw, q in items:
+            m = DATED_RE.match(raw.strip())
+            dated.append((m.group(2) if m else "", q))
+        dated.sort(key=lambda x: x[0])
+        out[canon] = dated[-1][1] if dated else items[0][1]
+    return out
 
 def snapshot_promos() -> dict:
     """Official promo prices captured in the latest daily snapshot, keyed by (provider, plan)."""
@@ -149,19 +190,21 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(f"[warn] {slug}: {type(e).__name__}: {e}")
             continue
-        for mname, q in p["quotas"].items():
+        for mname, q in fold_quotas(p["quotas"]).items():
             if mname not in out["models"]:
                 continue
             fee = p["fee_cny"]
             tokens = q["monthly_tokens_yi"]
             if not fee or not tokens:
                 continue
-            reg_eff = round(fee / tokens, 4)
-            eff = reg_eff
+            reg_fee = p.get("regular_fee_cny") or fee
+            reg_fee_text = p.get("regular_fee_text") or p["fee_text"]
+            reg_eff = round(reg_fee / tokens, 4)
+            eff = round(fee / tokens, 4)
             fee_used = fee
             tokens_used = tokens
             fee_text_used = p["fee_text"]
-            promo_note = None
+            promo_note = p.get("orig_promo_note")
             sp = snap_promo.get((provider, label))
             if sp:
                 fee_used = sp[0]
@@ -183,8 +226,8 @@ def main() -> int:
                 "plan": label,
                 "monthly_fee_cny": fee_used,
                 "fee_text": fee_text_used,
-                "regular_monthly_fee_cny": fee,
-                "regular_fee_text": p["fee_text"],
+                "regular_monthly_fee_cny": reg_fee,
+                "regular_fee_text": reg_fee_text,
                 "promo_applied": promo_note is not None,
                 "promo_note": promo_note,
                 "monthly_tokens_yi": tokens_used,
