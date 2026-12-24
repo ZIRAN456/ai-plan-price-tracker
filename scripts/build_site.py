@@ -118,6 +118,7 @@ def main() -> int:
         "MiniMax-M4": "MiniMax-M4 Max",
         "DeepSeek V4.1 Flash": "DeepSeek V4.1 Flash 1214 Max",
         "Kimi K3.1 Pro": "Kimi K3.1 Pro Max",
+        "Kimi K3.2 Flash": "Kimi K3.2 Flash Max",
     }
 
     snaps = sorted(SNAP_DIR.glob("*.json")) if SNAP_DIR.exists() else []
@@ -151,7 +152,7 @@ def main() -> int:
                 f"<td class='num'>{_e(r.get('effective_cny_per_yi'))}</td><td>{_e(r.get('basis'))}</td>"
                 f"<td><a href=\"{_e(r.get('source'))}\">来源</a></td></tr>"
             )
-        meta = model_meta.get(aa_aliases.get(name, name), {})
+        meta = model_meta.get(aa_aliases.get(name, name)) or model_meta.get(name + " Max") or {}
         tabs.append(
             f'<button data-target="m{i}" class="{"active" if i == 0 else ""}">{_e(name)}</button>'
         )

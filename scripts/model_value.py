@@ -171,6 +171,7 @@ def main() -> int:
         "MiniMax-M4 Max": "MiniMax-M4",
         "Kimi K3.1 Pro Max": "Kimi K3.1 Pro",
         "Kimi K3.1 Pro": "Kimi K3.1 Pro",
+        "Kimi K3.2 Flash Max": "Kimi K3.2 Flash",
         "Qwen4 Max": "Qwen4 Max",
         "GLM-5.4 Max": "GLM-5.4",
         "DeepSeek V4.1 Flash 1214 Max": "DeepSeek V4.1 Flash",
@@ -178,7 +179,11 @@ def main() -> int:
     }
     out = {"captured_at": None, "assumption": "95% 缓存参考（模真真口径）",
            "attribution": "数据来源：模真真 https://mozhenzhen.com/plans/*.md（CC-BY-4.0）",
-           "models": {alias.get(n, n): [] for n in order}}
+           "models": {}}
+    for n in order:
+        # Explicit aliases first; fall back to dropping AA's " Max" suffix.
+        key = alias.get(n) or (n[:-4].strip() if n.endswith(" Max") else n)
+        out["models"].setdefault(key, [])
 
     plans = load_plans()
     snap_promo = snapshot_promos()
@@ -241,6 +246,8 @@ def main() -> int:
 
     for mname, rows in out["models"].items():
         rows.sort(key=lambda r: (r["effective_cny_per_yi"] is None, r["effective_cny_per_yi"] or 1e9))
+        if not rows:
+            print(f"[warn] {mname}: 0 套餐（模真真未收录或名称未映射）")
     out["captured_at"] = datetime.now().astimezone().strftime("%Y-%m-%d")
     path = DATA / "model_value.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
