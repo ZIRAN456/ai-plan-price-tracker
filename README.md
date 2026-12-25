@@ -1,5 +1,9 @@
 # AI 订阅价格监控（价格史 / 变动提醒）
 
+**在线页面：[https://ziran456.github.io/ai-plan-price-tracker/](https://ziran456.github.io/ai-plan-price-tracker/)**（官方套餐价格 · 价格变动记录 · 按模型折算三块，每天 12:00 自动更新）
+
+[![在线页面预览](docs/assets/site-preview.png)](https://ziran456.github.io/ai-plan-price-tracker/)
+
 定位：只做「AI 模型订阅套餐」的价格记录与变动提醒，**不做评测、不做推荐排名**。  
 像慢慢买之于商品价格：看现在多少钱、和它自己的历史比是不是真的低、这次变的是什么。
 
@@ -23,6 +27,10 @@
 - 价格分四层存：目录原价（划线价） / 常规价 / 新客价 / 限时活动价。  
   「是不是降价」只跟它自己的**常规价**历史比。
 - 不收录 API 中转站，不挂推广链接。
+
+## 在线页面
+
+静态页由 `scripts/build_site.py` 生成到 `docs/index.html`，经 GitHub Pages 发布：**https://ziran456.github.io/ai-plan-price-tracker/**（仓库主页链接与本 README 顶部入口指向同一地址）。页面含三块：官方套餐价格、价格变动记录、按模型折算；社区避坑徽章按 `data/watchlist.json` 名单标注，只提示不改价格口径。
 
 ## 数据
 
