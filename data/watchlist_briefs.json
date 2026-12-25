@@ -1,0 +1,19 @@
+{
+  "note": "避坑名单一句话问题概括，键为 data/watchlist.json 的 match 字段。briefs 由人工从条目 reason 原文压缩而成，不改事实；缺条时 build_site.py 从 reason 自动截取兜底。此文件不由 update_watchlist.py 覆盖。",
+  "updated_at": "2026-12-25",
+  "briefs": {
+    "TokenRouter.io": "不含任何 LLM Token，需自付上游 API 费用",
+    "TRAE International": "Pro 由 $10 涨至 $20（额度 1:1）；隐私政策允许用于训练、无企业 ZDR",
+    "FreeMilk": "无 ZDR：会话默认授权商业训练（可构成数据出售），退出不溯及既往",
+    "FreeBuff": "无 ZDR：提示词与击键用于广告画像，GitHub 内容人工审查，数据可售卖",
+    "DeepAI": "数据可出售给第三方训练 AI；Code 套餐不含 API，严格不退款",
+    "OpenKodo": "48 小时累计 11 小时 503 故障，晚间响应跌至 10 秒余，无公开法人实体",
+    "Charm": "同价改版额度缩水约 7 倍；免费档下线；部分档位用于训练",
+    "华为云 MaaS": "通用 Token 不分输入/输出/缓存，缓存命中也全额扣额；每日限量限购",
+    "京东云 Token Plan": "不支持缓存命中；单次输入超 64K 全量按 4 倍系数计费",
+    "xKiro": "被指降智、暗中路由",
+    "OpenStarry": "套餐两周内改三次；社区反馈模型造假、额度缩水",
+    "Wilco": "Claude/GPT/Grok 转售代理，单一共享周额度，无公开倍率表",
+    "OpusClaude": "Claude Max/Ultra 按人头转售，无公开倍率表、实体未披露"
+  }
+}

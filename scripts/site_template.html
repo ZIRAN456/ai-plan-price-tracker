@@ -108,7 +108,6 @@ footer p{margin:6px 0}
       <a href="#models">按模型折算</a>
       <a href="#watchlist">避坑名单</a>
       <a href="https://github.com/ZIRAN456/ai-plan-price-tracker" target="_blank" rel="noopener">GitHub 仓库</a>
-      <a class="cta" href="#watchlist">今日避坑名单</a>
     </nav>
   </div>
 </header>
@@ -153,7 +152,7 @@ footer p{margin:6px 0}
   <section class="card anchor" id="watchlist">
     <div class="card-head"><h2>四、今日避坑名单</h2><span class="sub">第三方社区名单 · 每日自动刷新 · 仅提示不改价格口径</span></div>
     <div class="card-body">
-      <p>名单共 {{WATCH_COUNT}} 家，其中本站已收录 {{WATCH_HIT_COUNT}} 家（已在上面各表供应商名旁标黄色「社区避坑」徽章），其余 {{WATCH_MISS_COUNT}} 家本站未收录：{{WATCH_MISS_NAMES}}。名单直接列在本页，来源是第三方仓库 jundestiny-bit/ai-subscription（海外榜 + 国内榜 + 避坑专区合并去重，刷新于 {{WATCH_DATE}}）。</p>
+      <p>名单共 {{WATCH_COUNT}} 家，其中 {{WATCH_HIT_COUNT}} 家本站已收录（已在上面各表供应商名旁标黄色「社区避坑」徽章）。来源：第三方仓库 jundestiny-bit/ai-subscription（海外榜 + 国内榜 + 避坑专区合并去重，刷新于 {{WATCH_DATE}}）。每条只列一句话问题概括，要细看请点「原文」。</p>
       <div class="table-wrap">{{WATCH_TABLE}}</div>
     </div>
   </section>

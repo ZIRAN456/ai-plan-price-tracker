@@ -69,30 +69,57 @@ def _watch_site_hit(entry: dict, providers: list[str]) -> bool:
     return any(k in p for p in providers for k in keys)
 
 
-def watch_table(watchlist: list[dict], site_providers: list[str]) -> str:
-    """页内直接展示今日避坑名单全部条目（名称/标注/评分/理由/本站是否收录/来源）。"""
+def _load_watch_briefs() -> dict:
+    """读取 data/watchlist_briefs.json（match -> 一句话问题概括）；缺失/损坏返回空（自动兜底）。"""
+    p = DATA / "watchlist_briefs.json"
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    b = d.get("briefs", {}) if isinstance(d, dict) else {}
+    return b if isinstance(b, dict) else {}
+
+
+_BRIEF_MAX = 46
+
+
+def _watch_brief(entry: dict, briefs: dict) -> str:
+    """一句话问题概括：优先取人工概括表，缺失时从第三方原文自动截取兜底。"""
+    b = str(briefs.get(str(entry.get("match") or ""), "") or "").strip()
+    if b:
+        return b
+    reason = str(entry.get("reason") or "").strip()
+    if not reason:
+        return "—"
+    if "⚠️" in reason:
+        reason = reason.split("⚠️")[-1].strip()
+    reason = re.sub(r"（[^（）]*(?:复评|v\d+\.\d+)[^（）]*）", "", reason).strip("；;。 ")
+    if len(reason) > _BRIEF_MAX:
+        reason = reason[:_BRIEF_MAX].rstrip("、，；; ") + "…"
+    return reason or "—"
+
+
+def watch_table(watchlist: list[dict], briefs: dict | None = None) -> str:
+    """页内展示今日避坑名单：名称 / 一句话问题概括 / 原文链接（详情交给第三方原文）。"""
     if not watchlist:
         return ('<table><tbody><tr><td class="muted">今日暂未取到避坑名单'
                 '（data/watchlist.json 缺失或为空，日刷会自动重试）。</td></tr></tbody></table>')
+    briefs = briefs or {}
     trs = []
     for e in watchlist:
         name = e.get("label") or e.get("match") or ""
-        status = e.get("status") or "—"
-        score = e.get("score") or "—"
-        reason = e.get("reason") or "—"
+        brief = _watch_brief(e, briefs)
         url = str(e.get("source_url") or "")
-        hit = _watch_site_hit(e, site_providers)
-        hit_cell = ('<span class="watch-pill">本站已收录</span>' if hit
-                    else '<span class="muted">未收录</span>')
         src = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">原文</a>' if url else '<span class="muted">—</span>'
         trs.append(
-            f"<tr><td class='w-name'>{_e(name)}</td><td class='w-nowrap'>{_e(status)}</td>"
-            f"<td class='num'>{_e(score)}</td><td>{_e(reason)}</td>"
-            f"<td class='w-nowrap'>{hit_cell}</td><td class='w-nowrap'>{src}</td></tr>"
+            f"<tr><td class='w-name'>{_e(name)}</td><td>{_e(brief)}</td>"
+            f"<td class='w-nowrap'>{src}</td></tr>"
         )
     return (
-        "<table class='watch-table'><thead><tr><th>平台 / 供应商</th><th>标注</th><th>评分</th>"
-        "<th>理由（第三方原文）</th><th>本站</th><th>来源</th></tr></thead>"
+        "<table class='watch-table'><thead><tr><th>平台 / 供应商</th>"
+        "<th>问题概括</th><th>详情</th></tr></thead>"
         f"<tbody>{''.join(trs)}</tbody></table>"
     )
 
@@ -295,7 +322,7 @@ def main() -> int:
         "WATCH_HIT_COUNT": str(len(watch_hits)),
         "WATCH_MISS_COUNT": str(len(watch_misses)),
         "WATCH_MISS_NAMES": _e(watch_miss_names),
-        "WATCH_TABLE": watch_table(watchlist, site_providers),
+        "WATCH_TABLE": watch_table(watchlist, _load_watch_briefs()),
         "WATCH_DATE": _e(watch_date),
         "OFFICIAL_TABLE": official_table(snap, watchlist),
         "SNAP_FILE": _e(snaps[-1].name if snaps else "—"),
