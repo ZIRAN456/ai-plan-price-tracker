@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +61,48 @@ def _watch_pill(provider: str, watchlist: list[dict]) -> str:
     if url:
         return f' <a class="watch-pill" href="{html.escape(url, quote=True)}" title="{html.escape(reason, quote=True)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
     return f' <span class="watch-pill" title="{html.escape(reason, quote=True)}">{html.escape(text)}</span>'
+
+
+def _watch_site_hit(entry: dict, providers: list[str]) -> bool:
+    """该名单条目是否命中本站已收录的供应商（官方套餐或按模型折算里出现过）。"""
+    keys = [k for k in (entry.get("match", ""), entry.get("also_match", "")) if k]
+    return any(k in p for p in providers for k in keys)
+
+
+def watch_table(watchlist: list[dict], site_providers: list[str]) -> str:
+    """页内直接展示今日避坑名单全部条目（名称/标注/评分/理由/本站是否收录/来源）。"""
+    if not watchlist:
+        return ('<table><tbody><tr><td class="muted">今日暂未取到避坑名单'
+                '（data/watchlist.json 缺失或为空，日刷会自动重试）。</td></tr></tbody></table>')
+    trs = []
+    for e in watchlist:
+        name = e.get("label") or e.get("match") or ""
+        status = e.get("status") or "—"
+        score = e.get("score") or "—"
+        reason = e.get("reason") or "—"
+        url = str(e.get("source_url") or "")
+        hit = _watch_site_hit(e, site_providers)
+        hit_cell = ('<span class="watch-pill">本站已收录</span>' if hit
+                    else '<span class="muted">未收录</span>')
+        src = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">原文</a>' if url else '<span class="muted">—</span>'
+        trs.append(
+            f"<tr><td class='w-name'>{_e(name)}</td><td class='w-nowrap'>{_e(status)}</td>"
+            f"<td class='num'>{_e(score)}</td><td>{_e(reason)}</td>"
+            f"<td class='w-nowrap'>{hit_cell}</td><td class='w-nowrap'>{src}</td></tr>"
+        )
+    return (
+        "<table class='watch-table'><thead><tr><th>平台 / 供应商</th><th>标注</th><th>评分</th>"
+        "<th>理由（第三方原文）</th><th>本站</th><th>来源</th></tr></thead>"
+        f"<tbody>{''.join(trs)}</tbody></table>"
+    )
+
+
+def official_providers(snap: dict) -> list[str]:
+    """官方套餐的供应商家数（按供应商去重，不按套餐档位计）。"""
+    seen: dict[str, None] = {}
+    for r in official_rows(snap):
+        seen.setdefault(r[0], None)
+    return list(seen)
 
 
 def _e(v) -> str:
@@ -224,6 +267,14 @@ def main() -> int:
         )
 
     snap_time = str(snap.get("fetched_at", "—")).replace("T", " ")[:16]
+    # 官方供应商（按供应商去重）与避坑名单命中统计
+    off_provs = official_providers(snap)
+    off_rows = official_rows(snap)
+    mv_provs = [str(r.get("provider") or "") for rows in mv["models"].values() for r in rows]
+    site_providers = [p for p in dict.fromkeys(off_provs + mv_provs) if p]
+    watch_hits = [e for e in watchlist if _watch_site_hit(e, site_providers)]
+    watch_misses = [e for e in watchlist if not _watch_site_hit(e, site_providers)]
+    watch_miss_names = "、".join(str(e.get("label") or e.get("match") or "") for e in watch_misses)
     # watchlist meta (每日刷新后同步到页眉数字与页脚日期）
     watch_meta: dict = {}
     try:
@@ -238,8 +289,13 @@ def main() -> int:
         "SNAP_TIME": _e(snap_time),
         "CHANGE_COUNT": str(len(chgs)),
         "MODEL_COUNT": str(len(names)),
-        "OFFICIAL_COUNT": str(len(official_rows(snap))),
+        "OFFICIAL_COUNT": str(len(off_rows)),
+        "OFFICIAL_PROVIDER_COUNT": str(len(off_provs)),
         "WATCH_COUNT": str(watch_count),
+        "WATCH_HIT_COUNT": str(len(watch_hits)),
+        "WATCH_MISS_COUNT": str(len(watch_misses)),
+        "WATCH_MISS_NAMES": _e(watch_miss_names),
+        "WATCH_TABLE": watch_table(watchlist, site_providers),
         "WATCH_DATE": _e(watch_date),
         "OFFICIAL_TABLE": official_table(snap, watchlist),
         "SNAP_FILE": _e(snaps[-1].name if snaps else "—"),
@@ -252,6 +308,10 @@ def main() -> int:
     page = TEMPLATE.read_text(encoding="utf-8")
     for k, v in replacements.items():
         page = page.replace("{{" + k + "}}", v)
+
+    leftovers = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}", page)))
+    if leftovers:
+        raise SystemExit(f"unfilled template placeholders: {leftovers}")
 
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

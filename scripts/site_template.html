@@ -68,6 +68,9 @@ td a{white-space:nowrap}
 .old-fee{color:var(--muted);text-decoration:line-through;font-size:12.5px}
 .watch-pill{display:inline-block;background:var(--warnbg);color:var(--warntx);border:1px solid var(--warnbd);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;white-space:nowrap;margin-left:6px}
 .watch-pill:hover{text-decoration:none;opacity:.85}
+.w-name{font-weight:600}
+.w-nowrap{white-space:nowrap}
+.watch-table td:nth-child(1){min-width:120px}
 
 /* ---------- 模型页签 ---------- */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -103,8 +106,9 @@ footer p{margin:6px 0}
       <a href="#official">官方价格</a>
       <a href="#changes">价格变动</a>
       <a href="#models">按模型折算</a>
+      <a href="#watchlist">避坑名单</a>
       <a href="https://github.com/ZIRAN456/ai-plan-price-tracker" target="_blank" rel="noopener">GitHub 仓库</a>
-      <a class="cta" href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/watchlist.json" target="_blank" rel="noopener">今日避坑名单</a>
+      <a class="cta" href="#watchlist">今日避坑名单</a>
     </nav>
   </div>
 </header>
@@ -114,7 +118,7 @@ footer p{margin:6px 0}
     <h1>AI 订阅套餐，价格、变动、折算一页看清</h1>
     <p>官方直营套餐的价格史、逐日变动和「按单个模型折算哪个划算」。页面里的黄色「社区避坑」徽章是第三方名单的提示，不影响价格口径。</p>
     <div class="stat-row">
-      <div class="stat"><b>{{OFFICIAL_COUNT}}</b><span>官方套餐（重点盯价）</span></div>
+      <div class="stat"><b>{{OFFICIAL_PROVIDER_COUNT}}</b><span>官方供应商（重点盯价）</span></div>
       <div class="stat"><b>{{CHANGE_COUNT}}</b><span>已捕获价格变动</span></div>
       <div class="stat"><b>{{MODEL_COUNT}}</b><span>可折算的模型</span></div>
       <div class="stat"><b>{{WATCH_COUNT}}</b><span>社区避坑名单（家，含未收录）</span></div>
@@ -123,7 +127,7 @@ footer p{margin:6px 0}
   </section>
 
   <section class="card anchor" id="official">
-    <div class="card-head"><h2>一、官方套餐价格</h2><span class="sub">官方页直抓 · 重点盯价对象</span></div>
+    <div class="card-head"><h2>一、官方套餐价格</h2><span class="sub">官方页直抓 {{OFFICIAL_PROVIDER_COUNT}} 家供应商 · {{OFFICIAL_COUNT}} 档套餐</span></div>
     <div class="card-body">
       <p>与其它厂商对比时优先看这一区。供应商名后若带黄色徽章，表示它命中了第三方社区避坑名单（悬停看理由，点徽章跳原文），不代表本站结论。</p>
       <div class="table-wrap">{{OFFICIAL_TABLE}}</div>
@@ -143,6 +147,14 @@ footer p{margin:6px 0}
       <p>口径：{{ASSUMPTION}}</p>
       <div class="tabs">{{TABS}}</div>
       {{SECTIONS}}
+    </div>
+  </section>
+
+  <section class="card anchor" id="watchlist">
+    <div class="card-head"><h2>四、今日避坑名单</h2><span class="sub">第三方社区名单 · 每日自动刷新 · 仅提示不改价格口径</span></div>
+    <div class="card-body">
+      <p>名单共 {{WATCH_COUNT}} 家，其中本站已收录 {{WATCH_HIT_COUNT}} 家（已在上面各表供应商名旁标黄色「社区避坑」徽章），其余 {{WATCH_MISS_COUNT}} 家本站未收录：{{WATCH_MISS_NAMES}}。名单直接列在本页，来源是第三方仓库 jundestiny-bit/ai-subscription（海外榜 + 国内榜 + 避坑专区合并去重，刷新于 {{WATCH_DATE}}）。</p>
+      <div class="table-wrap">{{WATCH_TABLE}}</div>
     </div>
   </section>
 
