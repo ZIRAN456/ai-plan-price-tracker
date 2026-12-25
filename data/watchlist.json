@@ -1,8 +1,8 @@
 {
   "source_repo": "https://github.com/jundestiny-bit/ai-subscription",
-  "source_file": "docs/coding-plans.md, README.md",
+  "source_file": "docs/coding-plans.md §三、⚠️ 避坑 / 缩水 / 低性价比警示专区（3.1–3.6）",
   "fetched_at": "2026-12-25",
-  "note": "第三方社区避坑/风险标注，仅作提示，不并入本站价格口径；同名不同主体（如 TRAE 国内版 vs TRAE International）不标。",
+  "note": "仅取对方避坑专区名录，仅作提示，不并入本站价格口径；同名不同主体不标（如 TRAE 国内版不标，TRAE International 不在本专区亦不标）。专区未命中的我方供应商：DeepAI、FreeBuff、FreeMilk、OpenKodo、黑箱平台均未收录，故页面仅 Charm Hyper 一家命中。",
   "avoid_pill": "⚠️社区避坑",
   "entries": [
     {
@@ -12,15 +12,6 @@
       "score": "33 / 1.7★",
       "reason": "10.16 改版同价缩水约7倍；Free档已下线；Shred档非ZDR且自10/14起用于训练",
       "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md#31-charm-hyperhypercharmland--1改版同价缩水-7-倍"
-    },
-    {
-      "match": "华为云 MaaS",
-      "also_match": "华为云 Token Plan",
-      "label": "华为云 MaaS 个人版",
-      "status": "计费避坑",
-      "score": "C / 61",
-      "reason": "通用Token不区分输入/输出/缓存命中（缓存1:1全额扣额），每日限量限购",
-      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/README.md"
     }
   ]
 }
