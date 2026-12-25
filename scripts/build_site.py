@@ -20,6 +20,47 @@ SOURCE_BY_PROVIDER = {
     "qianfan": "https://cloud.baidu.com/doc/qianfan/s/Dmrabu8b6",
 }
 
+# ---------- 社区避坑标注（第三方名单，仅提示，不进价格口径） ----------
+def _load_watchlist() -> list[dict]:
+    """读取 data/watchlist.json；缺失/损坏时返回空名单（标注不阻断构建）。"""
+    p = DATA / "watchlist.json"
+    if not p.exists():
+        return []
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    entries = d.get("entries", []) if isinstance(d, dict) else []
+    return [e for e in entries if isinstance(e, dict) and e.get("match")]
+
+
+def _watch_hit(provider: str, watchlist: list[dict]) -> dict | None:
+    """返回命中的第一条避坑记录。同名不同主体靠 match 串精确控制（如 TRAE 国际版不误伤 TRAE 国内版）。"""
+    if not provider:
+        return None
+    for e in watchlist:
+        keys = [e.get("match", "")]
+        if e.get("also_match"):
+            keys.append(e["also_match"])
+        for k in keys:
+            if k and k in provider:
+                return e
+    return None
+
+
+def _watch_pill(provider: str, watchlist: list[dict]) -> str:
+    """供应商名后追加避坑徽章（带来源链接与理由 tooltip）。"""
+    hit = _watch_hit(provider, watchlist)
+    if not hit:
+        return ""
+    reason = str(hit.get("reason", "")).replace("&", "&amp;").replace('"', "&quot;")
+    score = str(hit.get("score", ""))
+    text = f'⚠️社区避坑{(" " + score) if score else ""}'
+    url = str(hit.get("source_url", ""))
+    if url:
+        return f' <a class="watch-pill" href="{html.escape(url, quote=True)}" title="{html.escape(reason, quote=True)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
+    return f' <span class="watch-pill" title="{html.escape(reason, quote=True)}">{html.escape(text)}</span>'
+
 
 def _e(v) -> str:
     return html.escape(str(v if v is not None else "—"))
@@ -70,15 +111,16 @@ def official_rows(snap: dict) -> list[tuple]:
     return rows
 
 
-def official_table(snap: dict) -> str:
+def official_table(snap: dict, watchlist: list[dict] | None = None) -> str:
     rows = official_rows(snap)
+    wl = watchlist or []
     if not rows:
         return '<table><tbody><tr><td class="muted">暂无快照</td></tr></tbody></table>'
     trs = []
     for p, plan, regular, promo, quota, note, url in rows:
         promo_html = f'<span class="promo-pill">{_e(promo)}</span>' if promo not in ("—", "") else '<span class="muted">—</span>'
         trs.append(
-            f"<tr><td>{_e(p)}</td><td>{_e(plan)}</td><td class='num'>{_e(regular)}</td>"
+            f"<tr><td>{_e(p)}{_watch_pill(p, wl)}</td><td>{_e(plan)}</td><td class='num'>{_e(regular)}</td>"
             f"<td>{promo_html}</td><td>{_e(quota)}</td><td>{_e(note)}</td>"
             f"<td><a href=\"{_e(url)}\">来源</a></td></tr>"
         )
@@ -89,7 +131,8 @@ def official_table(snap: dict) -> str:
     )
 
 
-def change_table(chgs: list[dict]) -> str:
+def change_table(chgs: list[dict], watchlist: list[dict] | None = None) -> str:
+    wl = watchlist or []
     if not chgs:
         return (
             "<table><thead><tr><th>日期</th><th>供应商</th><th>字段</th><th>旧值</th><th>新值</th><th>来源</th></tr></thead>"
@@ -97,8 +140,9 @@ def change_table(chgs: list[dict]) -> str:
         )
     trs = []
     for x in chgs[-100:]:
+        prov = str(x.get('provider') or '')
         trs.append(
-            f"<tr><td class='num'>{_e(x.get('date'))}</td><td>{_e(x.get('provider'))}</td>"
+            f"<tr><td class='num'>{_e(x.get('date'))}</td><td>{_e(prov)}{_watch_pill(prov, wl)}</td>"
             f"<td>{_e(x.get('field'))}</td><td>{_e(x.get('old'))}</td><td>{_e(x.get('new'))}</td>"
             f"<td><a href=\"{_e(x.get('source',''))}\">来源</a></td></tr>"
         )
@@ -109,6 +153,7 @@ def change_table(chgs: list[dict]) -> str:
 
 
 def main() -> int:
+    watchlist = _load_watchlist()
     models = json.loads((DATA / "models.json").read_text(encoding="utf-8"))
     mv = json.loads((DATA / "model_value.json").read_text(encoding="utf-8"))
     names = list(mv["models"].keys())
@@ -146,8 +191,9 @@ def main() -> int:
                 fee_cell += f' <span class="promo-pill">{_e(r.get("promo_note"))}</span>'
                 if r.get("regular_monthly_fee_cny") != r.get("monthly_fee_cny"):
                     fee_cell += f'<br><span class="old-fee">原价 {_e(r.get("regular_fee_text"))}</span>'
+            prov = str(r.get('provider') or '')
             trs.append(
-                f"<tr data-page='{(idx - 1) // 15 + 1}'><td class='num'>{idx}</td><td>{_e(r.get('provider'))}</td><td>{_e(r.get('plan'))}</td>"
+                f"<tr data-page='{(idx - 1) // 15 + 1}'><td class='num'>{idx}</td><td>{_e(prov)}{_watch_pill(prov, watchlist)}</td><td>{_e(r.get('plan'))}</td>"
                 f"<td class='fee-cell'>{fee_cell}</td><td class='num'>{_e(r.get('monthly_tokens_yi'))}</td>"
                 f"<td class='num'>{_e(r.get('effective_cny_per_yi'))}</td><td>{_e(r.get('basis'))}</td>"
                 f"<td><a href=\"{_e(r.get('source'))}\">来源</a></td></tr>"
@@ -182,9 +228,9 @@ def main() -> int:
         "SNAP_TIME": _e(snap_time),
         "CHANGE_COUNT": str(len(chgs)),
         "MODEL_COUNT": str(len(names)),
-        "OFFICIAL_TABLE": official_table(snap),
+        "OFFICIAL_TABLE": official_table(snap, watchlist),
         "SNAP_FILE": _e(snaps[-1].name if snaps else "—"),
-        "CHANGE_TABLE": change_table(chgs),
+        "CHANGE_TABLE": change_table(chgs, watchlist),
         "ASSUMPTION": _e(mv.get("assumption", "")),
         "AA_DATE": _e(models.get("captured_at", "")),
         "TABS": "".join(tabs),
