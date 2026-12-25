@@ -1,8 +1,8 @@
 {
   "source_repo": "https://github.com/jundestiny-bit/ai-subscription",
-  "source_file": "docs/coding-plans.md §三、⚠️ 避坑 / 缩水 / 低性价比警示专区（3.1–3.6）",
+  "source_file": "三来源合集：docs/coding-plans.md §三 避坑专区（3.1–3.6）+ data/scores.json 海外避坑 tier + data/scores.json 国内避坑 grade/计费避坑行",
   "fetched_at": "2026-12-25",
-  "note": "仅取对方避坑专区名录，仅作提示，不并入本站价格口径；同名不同主体不标（如 TRAE 国内版不标，TRAE International 不在本专区亦不标）。专区未命中的我方供应商：DeepAI、FreeBuff、FreeMilk、OpenKodo、黑箱平台均未收录，故页面仅 Charm Hyper 一家命中。",
+  "note": "第三方社区避坑名单（海外+国内+避坑专区），仅作提示，不并入本站价格口径。同名不同主体不误伤：TRAE International 不标 TRAE 国内版。未命中的专区/榜单供应商（DeepAI、FreeBuff、FreeMilk、TokenRouter、TRAE Intl、OpenKodo、京东云、xKiro、OpenStarry、Wilco、OpusClaude）本站页面均未收录，仅 Charm Hyper 与华为云 Token Plan 命中。",
   "avoid_pill": "⚠️社区避坑",
   "entries": [
     {
@@ -12,6 +12,104 @@
       "score": "33 / 1.7★",
       "reason": "10.16 改版同价缩水约7倍；Free档已下线；Shred档非ZDR且自10/14起用于训练",
       "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md#31-charm-hyperhypercharmland--1改版同价缩水-7-倍"
+    },
+    {
+      "match": "华为云 MaaS",
+      "also_match": "华为云 Token Plan",
+      "label": "华为云 MaaS 个人版",
+      "status": "计费避坑",
+      "score": "C / 61",
+      "reason": "通用Token不区分输入/输出/缓存命中（缓存1:1全额扣额），每日限量限购",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/ide-and-domestic.md#22-各-plan旗舰--主力--实惠三层模型额度与限制对照"
+    },
+    {
+      "match": "京东云",
+      "label": "京东云 Token Plan",
+      "status": "避坑",
+      "score": "55",
+      "reason": "不支持缓存命中，输入>64K全量按4×系数跳档，单Key",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/ide-and-domestic.md#21-国内-23-家独立-6-维评分总表满分-100--含-ide-配套加分"
+    },
+    {
+      "match": "TokenRouter",
+      "label": "TokenRouter.io",
+      "status": "避坑",
+      "score": "58 / 2.9★",
+      "reason": "纯BYOK网关，不含任何LLM Token（100%自付上游API）",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md"
+    },
+    {
+      "match": "OpenKodo",
+      "label": "OpenKodo",
+      "status": "避坑",
+      "score": "48 / 2.4★",
+      "reason": "12/22–23 48h累计11h+故障，晚间首字延迟恶化，仍无公开法人实体",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md#34-openkodoopenkododev-避坑观察恢复评分-42--21"
+    },
+    {
+      "match": "DeepAI",
+      "label": "DeepAI",
+      "status": "避坑",
+      "score": "50 / 2.5★",
+      "reason": "数据可授权第三方训练与定向广告/出售；DeepAI Code不含API；严格不退款",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md#32-deepaideepaicom-避坑数据可售卖给第三方训练-ai--deepai-code-无-api--不退款56--28"
+    },
+    {
+      "match": "FreeBuff",
+      "label": "FreeBuff",
+      "status": "避坑",
+      "score": "54 / 2.7★",
+      "reason": "无ZDR；Prompt+击键/焦点用于广告画像，GitHub含人工审查，数据可授权/出售",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md#35-freebufffreebuffcom-避坑无-zdr--广告画像--人工审查--数据可售卖58--29"
+    },
+    {
+      "match": "FreeMilk",
+      "label": "FreeMilk",
+      "status": "避坑",
+      "score": "55 / 2.8★",
+      "reason": "无ZDR；Coding Sessions默认对外商业授权训练（可构成Sale），含广告追踪",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md#36-freemilkfreemilkai-避坑无-zdr--默认商业授权训练--可构成数据出售--广告追踪55--28"
+    },
+    {
+      "match": "TRAE International",
+      "also_match": "TRAE Intl",
+      "label": "TRAE International",
+      "status": "避坑",
+      "score": "58 / 2.9★",
+      "reason": "Pro从$10涨至$20、仅1:1用量；2026-05隐私含train and improve，无企业ZDR",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md"
+    },
+    {
+      "match": "xKiro",
+      "label": "xKiro",
+      "status": "避坑",
+      "score": "2★",
+      "reason": "被指降智/暗中路由问题（专区3.3黑箱预警）",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md"
+    },
+    {
+      "match": "OpenStarry",
+      "label": "OpenStarry",
+      "status": "避坑",
+      "score": "1★",
+      "reason": "套餐结构两周内翻改三次，社区反馈模型造假、额度缩水（专区3.3黑箱预警）",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md"
+    },
+    {
+      "match": "Wilco",
+      "label": "Wilco",
+      "status": "避坑",
+      "score": "",
+      "reason": "单一共享周额度转售代理，无公开倍率表、无开源生态，实体未披露（专区3.3黑箱预警）",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md"
+    },
+    {
+      "match": "OpusClaude",
+      "label": "OpusClaude",
+      "status": "避坑",
+      "score": "",
+      "reason": "按人头转售代理，非订阅额度池、无倍率透明表，实体未披露（专区3.3黑箱预警）",
+      "source_url": "https://github.com/jundestiny-bit/ai-subscription/blob/main/docs/coding-plans.md"
     }
   ]
 }
