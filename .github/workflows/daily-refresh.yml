@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Snapshot official pages
         run: python scripts/track.py --check
+      - name: Refresh community avoid-list (third-party, advisory only)
+        run: python scripts/update_watchlist.py || echo "watchlist refresh failed; keeping previous list"
       - name: Refresh model list (Artificial Analysis)
         run: python scripts/update_models.py
       - name: Rebuild per-model value view (MoZhenZhen CC-BY-4.0)

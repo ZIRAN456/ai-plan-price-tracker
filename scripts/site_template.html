@@ -2,187 +2,188 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<title>AI 套餐价格监控</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 套餐价格追踪</title>
 <style>
 :root{
-  --paper:#f6f3ec;
-  --card:#fffdf8;
-  --ink:#1c1917;
-  --muted:#78716c;
-  --line:#e6e0d4;
-  --line-strong:#d3cbbb;
-  --green:#14532d;
-  --green-soft:#edf7f0;
-  --green-line:#c9e5d4;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif SC",serif;
-  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ink:#1a2233; --muted:#6b7686; --line:#e4e8ef; --bg:#f4f6fa; --card:#fff;
+  --nav:#16213a; --accent:#2f6fed; --accent2:#13a171; --warnbg:#fef3c7; --warnbd:#f59e0b; --warntx:#92400e;
+  --radius:14px;
 }
 *{box-sizing:border-box}
-html{background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line-strong)}
-a:hover{border-bottom-color:var(--ink)}
-.topline{border-bottom:1px solid var(--line);background:rgba(246,243,236,.9);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
-.topline .inner{max-width:1260px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.01em}
-.mark{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;font-family:var(--serif);font-size:13px}
-.topline .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
-header.hero{max-width:1260px;margin:0 auto;padding:66px 32px 0}
-.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
-h1{font-family:var(--serif);font-weight:500;font-size:56px;line-height:1.04;letter-spacing:-.025em;margin:0 0 18px}
-.hero .lede{max-width:720px;margin:0;color:#57534e;font-size:15px}
-.rule{height:1px;background:var(--line-strong);margin:36px 0 0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-top:0;background:var(--card)}
-.stat{padding:16px 20px 18px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.stat .v{font-family:var(--serif);font-size:21px;line-height:1.2;white-space:nowrap}
-main{max-width:1260px;margin:0 auto;padding:42px 32px 10px}
-section.block{margin-bottom:38px}
-.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:10px}
-.block-head h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0}
-.block-head .hint{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
-.panel{background:var(--card);border:1px solid var(--line);border-top:0;padding:0 22px 14px;overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px}
-thead th{background:var(--card);color:var(--muted);font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:13px 10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody td{padding:11px 10px;border-bottom:1px solid #efeae0;vertical-align:top}
-tbody tr:hover{background:#fbf8f0}
-tbody tr:last-child td{border-bottom:0}
-td.num{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-td:last-child,th:last-child{white-space:nowrap}
-.promo{color:var(--green);font-weight:600;white-space:nowrap}
-.promo-pill{display:inline-block;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green);border-radius:999px;padding:1px 8px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;line-height:1.6;white-space:nowrap}
-.old-fee{color:var(--muted);font-size:11px;text-decoration:line-through;white-space:nowrap}
-.watch-pill{display:inline-block;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:999px;padding:0 7px;font-family:var(--mono);font-size:10px;line-height:1.7;white-space:nowrap;margin-left:6px;text-decoration:none;border-bottom:1px solid #fcd34d}
-.watch-pill:hover{border-bottom-color:#92400e}
-.fee-cell{white-space:nowrap}
-.official-table td:nth-child(2),.official-table td:nth-child(3),.official-table td:nth-child(4),.official-table td:nth-child(5){white-space:nowrap}
-.official-table td:nth-child(6){min-width:260px}
-.official-table td:first-child,.official-table th:first-child{white-space:nowrap;min-width:92px}
-.official-table th:nth-child(3),.official-table th:nth-child(4),.official-table td:nth-child(3),.official-table td:nth-child(4){text-align:right}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
-.note{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.7}
-.tabs{display:flex;flex-wrap:wrap;gap:24px;padding:2px 2px 0;border-bottom:1px solid var(--line)}
-.tabs button{appearance:none;border:0;background:none;padding:10px 0 9px;margin-bottom:-1px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button:hover{color:var(--ink)}
-.tabs button.active{color:var(--ink);border-bottom-color:var(--green);font-weight:600}
-.model{display:none;padding-top:4px}
+
+/* ---------- 顶部导航条 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--nav);color:#e8edf7;box-shadow:0 2px 10px rgba(10,16,30,.25)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-size:11px;font-weight:400;color:#93a3c4}
+.topnav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.topnav a{color:#c6d2ea;padding:6px 12px;border-radius:999px;font-size:13.5px}
+.topnav a:hover{background:rgba(255,255,255,.12);text-decoration:none;color:#fff}
+.topnav a.cta{background:var(--accent);color:#fff}
+.topnav a.cta:hover{background:#1d5ed8}
+
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+
+/* ---------- 首屏 ---------- */
+.hero{background:linear-gradient(135deg,#1b2c52 0%,#24457f 55%,#2f6fed 130%);border-radius:var(--radius);color:#eef3ff;padding:26px 28px 22px;box-shadow:0 10px 26px rgba(27,44,82,.25)}
+.hero h1{margin:0 0 8px;font-size:26px;font-weight:800}
+.hero p{margin:0;color:#c3d3f2;max-width:760px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;color:#fff;line-height:1.2}
+.stat span{font-size:12.5px;color:#aebfe0}
+.updated{margin-top:10px;font-size:12.5px;color:#8fa3cc}
+
+/* ---------- 卡片区块 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 8px rgba(26,34,51,.05);margin-top:18px;overflow:hidden}
+.card-head{display:flex;align-items:center;gap:10px;padding:16px 20px 4px;flex-wrap:wrap}
+.card-head h2{margin:0;font-size:19px}
+.card-head .sub{color:var(--muted);font-size:13px}
+.card-body{padding:8px 20px 18px}
+.card-body>p{margin:8px 0 10px;color:#3d4759}
+.anchor{scroll-margin-top:76px}
+
+.table-wrap{overflow-x:auto;margin:0 -20px;padding:0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f7f9fc;color:#46536a;font-size:13px;font-weight:600;white-space:nowrap}
+tbody tr:hover{background:#f4f8ff}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;white-space:nowrap}
+td a{white-space:nowrap}
+.official-table td:first-child{font-weight:600;white-space:nowrap}
+/* 模型表列宽：来源/口径不拆字 */
+.model table td:last-child,.model table th:last-child{white-space:nowrap}
+.model table td:nth-child(7){white-space:nowrap}
+
+.badge{display:inline-block;background:#eef3ff;color:#2456c9;border:1px solid #cfdfff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.promo-pill{display:inline-block;background:#e9f9f1;color:#0d7a52;border:1px solid #bfe8d4;border-radius:999px;padding:1px 9px;font-size:12.5px}
+.old-fee{color:var(--muted);text-decoration:line-through;font-size:12.5px}
+.watch-pill{display:inline-block;background:var(--warnbg);color:var(--warntx);border:1px solid var(--warnbd);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;white-space:nowrap;margin-left:6px}
+.watch-pill:hover{text-decoration:none;opacity:.85}
+
+/* ---------- 模型页签 ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+.tabs button:hover{border-color:#bcc7dc;background:#f4f8ff}
+.tabs button.active{background:var(--nav);color:#fff;border-color:var(--nav)}
+.model{display:none}
 .model.active{display:block}
-.model-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 2px 6px}
-.model-head h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.01em;margin:0}
-.badge{font-family:var(--mono);font-size:10px;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:3px;padding:3px 7px;letter-spacing:.02em}
-.pager{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:12px 2px 4px}
-.pager button{appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:4px;padding:5px 12px;font-size:12px;cursor:pointer}
-.pager button:hover:not(:disabled){border-color:var(--ink)}
-.pager button:disabled{opacity:.35;cursor:default}
-.pg-info{font-family:var(--mono);font-size:11px;color:var(--muted)}
-footer{max-width:1260px;margin:0 auto;padding:22px 32px 46px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8}
-@media (max-width:760px){
-  .topline .inner{padding:11px 18px}.topline .meta{display:none}
-  header.hero{padding:42px 18px 0}h1{font-size:39px}
-  main{padding:30px 18px 6px}footer{padding:20px 18px 36px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
-  .block-head{display:block}.block-head .hint{display:block;margin-top:6px;white-space:normal}
-  .panel{padding:0 12px 12px}
-  .tabs{gap:16px;overflow-x:auto}
+.model-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.model-head h2{margin:0;font-size:20px}
+.pager{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pager button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13.5px}
+.pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pager button:disabled{opacity:.45;cursor:default}
+.pg-info{color:var(--muted);font-size:13px}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer p{margin:6px 0}
+
+@media (max-width:860px){
+  .stat-row{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:21px}
+  th,td{padding:8px 9px}
 }
 </style>
 </head>
 <body>
-<div class="topline">
-  <div class="inner">
-    <div class="brand"><span class="mark">A</span><span>AI 套餐价格追踪</span></div>
-    <div class="meta">官方源 · 每日快照 · 不构成购买建议</div>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="kicker">Subscription Price Monitor</div>
-  <h1>AI 套餐<br>价格追踪</h1>
-  <p class="lede">追踪 6 家 AI 订阅套餐的官方价、活动价与额度规则；按模型折算单价，逐日记录价格变动。只看数字，不做评测排名，不挂推广链接。</p>
-  <div class="rule"></div>
-  <div class="stats">
-    <div class="stat"><div class="k">最新快照</div><div class="v">{{SNAP_TIME}}</div></div>
-    <div class="stat"><div class="k">官方源</div><div class="v">6 家</div></div>
-    <div class="stat"><div class="k">展示模型</div><div class="v">{{MODEL_COUNT}} 个</div></div>
-    <div class="stat"><div class="k">价格变动</div><div class="v">{{CHANGE_COUNT}} 条</div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">AI 套餐价格监控<small>每天自动更新 · 只记价格不推荐</small></div>
+    <nav class="topnav">
+      <a href="#official">官方价格</a>
+      <a href="#changes">价格变动</a>
+      <a href="#models">按模型折算</a>
+      <a href="https://github.com/ZIRAN456/ai-plan-price-tracker" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a class="cta" href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/watchlist.json" target="_blank" rel="noopener">今日避坑名单</a>
+    </nav>
   </div>
 </header>
 
-<main>
-<section class="block">
-  <div class="block-head">
-    <h2>官方套餐价格</h2>
-    <span class="hint">常规价 / 活动价分列 · 来源可核</span>
-  </div>
-  <div class="panel">
-    {{OFFICIAL_TABLE}}
-    <p class="note">常规价 = 目录/续费价；活动/折扣价 = 首购、新客或限时价（未列为 —）。夜间减免等按量折扣写在“关键规则”。原始数据：<a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/snapshots/{{SNAP_FILE}}">data/snapshots/{{SNAP_FILE}}</a></p>
-  </div>
-</section>
+<div class="wrap">
+  <section class="hero">
+    <h1>AI 订阅套餐，价格、变动、折算一页看清</h1>
+    <p>官方直营套餐的价格史、逐日变动和「按单个模型折算哪个划算」。页面里的黄色「社区避坑」徽章是第三方名单的提示，不影响价格口径。</p>
+    <div class="stat-row">
+      <div class="stat"><b>{{OFFICIAL_COUNT}}</b><span>官方套餐（重点盯价）</span></div>
+      <div class="stat"><b>{{CHANGE_COUNT}}</b><span>已捕获价格变动</span></div>
+      <div class="stat"><b>{{MODEL_COUNT}}</b><span>可折算的模型</span></div>
+      <div class="stat"><b>{{WATCH_COUNT}}</b><span>社区避坑名单（家，含未收录）</span></div>
+    </div>
+    <div class="updated">官方价格快照 {{SNAP_TIME}}（{{SNAP_FILE}}）· 折算基准 AA {{AA_DATE}} · 避坑名单更新 {{WATCH_DATE}}</div>
+  </section>
 
-<section class="block">
-  <div class="block-head">
-    <h2>价格变动记录</h2>
-    <span class="hint">每日逐字段对比</span>
-  </div>
-  <div class="panel">
-    {{CHANGE_TABLE}}
-    <p class="note">每日快照逐字段对比后自动写入；未捕获到旧值时不会补造历史。</p>
-  </div>
-</section>
+  <section class="card anchor" id="official">
+    <div class="card-head"><h2>一、官方套餐价格</h2><span class="sub">官方页直抓 · 重点盯价对象</span></div>
+    <div class="card-body">
+      <p>与其它厂商对比时优先看这一区。供应商名后若带黄色徽章，表示它命中了第三方社区避坑名单（悬停看理由，点徽章跳原文），不代表本站结论。</p>
+      <div class="table-wrap">{{OFFICIAL_TABLE}}</div>
+    </div>
+  </section>
 
-<section class="block">
-  <div class="block-head">
-    <h2>按模型折算</h2>
-    <span class="hint">口径：{{ASSUMPTION}}</span>
-  </div>
-  <div class="panel">
-    <p class="note" style="margin-top:12px">折算元/亿 = 月费 ÷ 该模型月可用量；若有已捕获的活动优惠，则按优惠价折算并排序（行内标注活动）。模型清单取 Artificial Analysis 榜单（{{AA_DATE}}），仅作筛选范围，不是本站评测。</p>
-    <div class="tabs">{{TABS}}</div>
-    {{SECTIONS}}
-  </div>
-</section>
-</main>
+  <section class="card anchor" id="changes">
+    <div class="card-head"><h2>二、价格变动记录</h2><span class="sub">每日比对，涨跌自动写入</span></div>
+    <div class="card-body">
+      <div class="table-wrap">{{CHANGE_TABLE}}</div>
+    </div>
+  </section>
 
-<footer>
-  数据来源：<a href="https://mozhenzhen.com/plans">模真真公开套餐页</a>（CC-BY-4.0） · <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> · 官方页面见各表来源链接。<br>
-  社区避坑标注：<a href="https://github.com/jundestiny-bit/ai-subscription">jundestiny-bit/ai-subscription</a>（第三方名单，清单见 <a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/watchlist.json">data/watchlist.json</a>；仅提示，同名不同主体不标）。<br>
-  本页由 scripts/build_site.py 生成；不构成购买建议。
-</footer>
+  <section class="card anchor" id="models">
+    <div class="card-head"><h2>三、按模型折算</h2><span class="sub">同一模型，哪个套餐划算</span></div>
+    <div class="card-body">
+      <p>口径：{{ASSUMPTION}}</p>
+      <div class="tabs">{{TABS}}</div>
+      {{SECTIONS}}
+    </div>
+  </section>
+
+  <footer>
+    <p>口径说明：本页只记录官方价格与第三方数据源的折算结果，不做评测、不做推荐排名、不挂推广链接。价格变动来自每日官方页快照比对；折算基于 Artificial Analysis 模型数据与 MoZhenZhen 套餐库；社区避坑徽章来自 <a href="https://github.com/jundestiny-bit/ai-subscription" target="_blank" rel="noopener">jundestiny-bit/ai-subscription</a> 的公开名单（海外+国内+避坑专区，每日自动刷新，明细见 <a href="https://github.com/ZIRAN456/ai-plan-price-tracker/blob/main/data/watchlist.json" target="_blank" rel="noopener">data/watchlist.json</a>）。</p>
+    <p>数据更新时间 {{SNAP_TIME}} · 避坑名单 {{WATCH_DATE}} · GitHub 约定：价格事实只存 JSON，页面由 scripts/build_site.py 生成，禁手改 docs/index.html。</p>
+  </footer>
+</div>
 
 <script>
-const buttons=[...document.querySelectorAll('.tabs button')];
-const sections=[...document.querySelectorAll('.model')];
-buttons.forEach(b=>b.addEventListener('click',()=>{
-  buttons.forEach(x=>x.classList.remove('active'));
-  sections.forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  document.getElementById(b.dataset.target).classList.add('active');
-}));
-document.querySelectorAll('.model').forEach(section=>{
-  const rows=[...section.querySelectorAll('tbody tr')];
-  const pager=section.querySelector('.pager');
-  if(!pager) return;
-  const pageSize=15;
-  let page=1;
-  const total=Math.max(1,Math.ceil(rows.length/pageSize));
-  const info=pager.querySelector('.pg-info');
-  const prev=pager.querySelector('.pg-prev');
-  const next=pager.querySelector('.pg-next');
-  const render=()=>{
-    rows.forEach((tr,i)=>{tr.style.display=(Math.floor(i/pageSize)+1===page)?'':'none';});
-    info.textContent=`第 ${page} / ${total} 页`;
-    prev.disabled=(page===1);
-    next.disabled=(page===total);
-  };
-  prev.addEventListener('click',()=>{ if(page>1){page-=1;render();} });
-  next.addEventListener('click',()=>{ if(page<total){page+=1;render();} });
-  render();
-});
+(function(){
+  // ---- 模型页签切换 ----
+  var tabs = document.querySelectorAll('.tabs button');
+  var sections = document.querySelectorAll('section.model');
+  function show(i){
+    tabs.forEach(function(b,j){ b.classList.toggle('active', i===j); });
+    sections.forEach(function(s,j){ s.classList.toggle('active', i===j); });
+  }
+  tabs.forEach(function(b,i){ b.addEventListener('click', function(){ show(i); }); });
+
+  // ---- 模型表分页（每页 15 行）----
+  document.querySelectorAll('section.model').forEach(function(sec){
+    var pager = sec.querySelector('.pager');
+    if(!pager) return;
+    var rows = sec.querySelectorAll('tbody tr');
+    var info = pager.querySelector('.pg-info');
+    var prev = pager.querySelector('.pg-prev');
+    var next = pager.querySelector('.pg-next');
+    var pages = Math.max(1, Math.ceil(rows.length/15));
+    var cur = 1;
+    function render(){
+      rows.forEach(function(r,i){ r.style.display = (Math.floor(i/15)+1===cur) ? '' : 'none'; });
+      if(info) info.textContent = '第 ' + cur + ' / ' + pages + ' 页';
+      if(prev) prev.disabled = cur<=1;
+      if(next) next.disabled = cur>=pages;
+    }
+    if(prev) prev.addEventListener('click', function(){ if(cur>1){ cur--; render(); } });
+    if(next) next.addEventListener('click', function(){ if(cur<pages){ cur++; render(); } });
+    render();
+  });
+})();
 </script>
 </body>
 </html>

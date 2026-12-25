@@ -224,10 +224,23 @@ def main() -> int:
         )
 
     snap_time = str(snap.get("fetched_at", "—")).replace("T", " ")[:16]
+    # watchlist meta (每日刷新后同步到页眉数字与页脚日期）
+    watch_meta: dict = {}
+    try:
+        wd = json.loads((DATA / "watchlist.json").read_text(encoding="utf-8"))
+        if isinstance(wd, dict):
+            watch_meta = wd
+    except Exception:
+        watch_meta = {}
+    watch_date = str(watch_meta.get("fetched_at", "—"))
+    watch_count = len(watchlist)
     replacements = {
         "SNAP_TIME": _e(snap_time),
         "CHANGE_COUNT": str(len(chgs)),
         "MODEL_COUNT": str(len(names)),
+        "OFFICIAL_COUNT": str(len(official_rows(snap))),
+        "WATCH_COUNT": str(watch_count),
+        "WATCH_DATE": _e(watch_date),
         "OFFICIAL_TABLE": official_table(snap, watchlist),
         "SNAP_FILE": _e(snaps[-1].name if snaps else "—"),
         "CHANGE_TABLE": change_table(chgs, watchlist),
