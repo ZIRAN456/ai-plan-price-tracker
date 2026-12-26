@@ -1,7 +1,7 @@
 {
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "metric": "Artificial Analysis Intelligence Index",
-  "captured_at": "2026-12-25",
+  "captured_at": "2026-12-26",
   "rule": "国内厂商中 AA 分高于最高分 DeepSeek 模型的模型，加最高分 DeepSeek 模型",
   "deepseek_top_score": 40,
   "models": [
@@ -24,6 +24,13 @@
       "name": "MiniMax-M4 Max",
       "score": 43,
       "vendor": "MiniMax",
+      "domestic": true
+    },
+    {
+      "id": "ling-3-3-flash",
+      "name": "Ling 3.3 Flash",
+      "score": 41,
+      "vendor": "InclusionAI",
       "domestic": true
     },
     {
